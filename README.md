@@ -32,23 +32,19 @@ Tests
 Reports
 ```
 
-## 2. Agent-to-Command Mapping
+## 2. Agents
 
-| Agent | Purpose | Command |
-|---|---|---|
-| `qa-test-case-generator.agent.md` | Jira/Confluence → manual test cases | `npm run qa:testcases -- PLAT-2` |
-| `qa-test-automation-generator.agent.md` | Approved manual tests → automation | `npm run qa:automation -- PLAT-2` |
-| `qa-test-execution.agent.md` | Execute automation | `npm run qa:test -- PLAT-2` |
-| `qa-defect-analyzer.agent.md` | Analyze failures | `npm run qa:analyze -- PLAT-2` |
-| `qa-github-agent.agent.md` | GitHub workflow | `npm run qa:github -- ...` |
+The framework uses AI agents directly. No npm command mapping is required for the agents.
 
-These commands must exist in `package.json` before they can be used. Check with:
+The primary agents are:
 
-```powershell
-npm run
-```
+- `qa-test-case-generator.agent.md` — Jira/Confluence requirement to manual test cases
+- `qa-test-automation-generator.agent.md` — approved manual tests to automation
+- `qa-test-execution.agent.md` — execute generated automation
+- `qa-defect-analyzer.agent.md` — analyze automation failures and defects
+- `qa-github-agent.agent.md` — GitHub-related workflow
 
-Agents are an AI interface; npm scripts provide a repeatable command-line interface.
+Agents are invoked directly through the configured agent interface. The project does not require `npm run qa:*` commands for these agents.
 
 ## 3. Recommended Project Structure
 
