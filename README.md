@@ -1,124 +1,1017 @@
 # QA AI Agent Framework POC
 
-A VS Code GitHub Copilot custom-agent framework for:
+Configuration-driven QA framework for Jira/Confluence requirement retrieval, manual test-case generation, human approval, automation generation, execution, reporting, and defect analysis.
 
-Jira requirement -> Confluence context -> QA Test Case Generator -> Human approval -> QA Test Automation Generator -> Playwright/TypeScript -> Execution -> Defect Analysis -> GitHub branch/commit/push/PR.
+## 1. Workflow
 
-## Runtime credential policy
+```text
+Jira / Confluence
+      ↓
+QA Test Case Generator
+      ↓
+tests/manual/
+      ↓
+Human Review / Approval
+      ↓
+QA Test Automation Generator
+      ↓
+config/technologies.yaml
+      ↓
+Playwright + TypeScript / Selenium + Java / other configured technology
+      ↓
+Page Object Model
+      ├── pages/
+      ├── objects/
+      ├── actions/
+      ├── test-data/
+      ├── fixtures/
+      └── utils/
+      ↓
+Tests
+      ↓
+Reports
+```
 
-**The workspace-root `.env` is the ONLY runtime credential source.**
+## 2. Agent-to-Command Mapping
 
-The project uses `import "dotenv/config";` in runtime TypeScript entry points. `.env.example` is a placeholders-only template and is NEVER loaded at runtime.
+| Agent | Purpose | Command |
+|---|---|---|
+| `qa-test-case-generator.agent.md` | Jira/Confluence → manual test cases | `npm run qa:testcases -- PLAT-2` |
+| `qa-test-automation-generator.agent.md` | Approved manual tests → automation | `npm run qa:automation -- PLAT-2` |
+| `qa-test-execution.agent.md` | Execute automation | `npm run qa:test -- PLAT-2` |
+| `qa-defect-analyzer.agent.md` | Analyze failures | `npm run qa:analyze -- PLAT-2` |
+| `qa-github-agent.agent.md` | GitHub workflow | `npm run qa:github -- ...` |
 
-Do not copy `.env.example`, paste credentials into chat, or place secrets in agents/YAML/source. `.env` is excluded by `.gitignore`.
+These commands must exist in `package.json` before they can be used. Check with:
 
-If `.env` is missing, the MCP server reports:
+```powershell
+npm run
+```
 
-`Missing workspace root .env file.`
+Agents are an AI interface; npm scripts provide a repeatable command-line interface.
 
-If a required variable is missing, only its variable name is reported.
+## 3. Recommended Project Structure
 
-## Setup
+```text
+1gptAIAgent/
+├── .github/
+│   └── agents/
+│       ├── qa-defect-analyzer.agent.md
+│       ├── qa-github-agent.agent.md
+│       ├── qa-test-automation-generator.agent.md
+│       ├── qa-test-case-generator.agent.md
+│       └── qa-test-execution.agent.md
+├── .vscode/
+│   └── mcp.json
+├── config/
+│   ├── environments.yaml
+│   ├── framework.yaml
+│   └── technologies.yaml
+├── docs/
+├── mcp-server/
+├── scripts/
+├── tests/
+│   ├── manual/
+│   └── automation/
+│       └── generated/
+│           ├── playwright/
+│           └── selenium/
+├── reports/
+├── tmp/
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
+```
 
-1. Open the root folder in VS Code.
-2. Ensure the workspace-root `.env` exists with the required variables.
-3. Do not copy `.env.example`.
-4. Run `npm install`.
-5. Run `npx playwright install`.
-6. Reload VS Code.
-7. Verify the five agents appear in the Copilot Agent dropdown.
-8. Verify the MCP server is available.
-9. Select **QA Test Case Generator**.
-10. Enter:
-   `Generate manual test cases for PLAT-2.`
+## 4. Installation Prerequisites
 
-The Jira agent retrieves PLAT-2 through the configured MCP tools; it does not ask you to paste the story when Jira integration is available.
+Install:
 
-## Agents
+- Visual Studio Code
+- Git for Windows
+- Node.js LTS
+- Java JDK when Selenium + Java is used
+- Maven when the Selenium Java project uses Maven
+- Required browser(s)
+- Required VS Code extensions
 
-- QA Test Case Generator
-- QA Test Automation Generator
-- QA Test Execution
-- QA Defect Analyzer
-- QA GitHub Agent
+Use PowerShell, Windows Terminal, or Git Bash.
 
-## MCP
+## 5. Visual Studio Code
 
-`.vscode/mcp.json` launches the local MCP server with Node/TypeScript. The server loads only the root `.env` and exposes:
-- `jira_get_issue`
-- `confluence_search`
-- `confluence_get_page`
+Install VS Code, then open:
 
-The Jira/Confluence integration is implemented in `mcp-server/server.ts`.
+```text
+C:gptAIAgent
+```
 
-## Typical workflow
+From a terminal:
 
-1. `Generate manual test cases for PLAT-2.`
-2. Review and approve the generated cases under `tests/manual/`.
-3. `Automate the approved test cases for PLAT-2.`
-4. `Execute the PLAT-2 automation tests.`
-5. `Analyze the failed PLAT-2 tests.`
-6. `Create a branch, commit the approved PLAT-2 automation changes, push them, and create a PR to main.`
+```powershell
+cd C:gptAIAgent
+code .
+```
 
-## Playwright
+If `code` is unavailable, use:
 
-Run all tests:
+```text
+File → Open Folder → C:gptAIAgent
+```
 
-`npm test`
+Recommended extensions:
 
-Run headed:
+- GitHub Pull Requests and Issues
+- YAML
+- ESLint, if configured
+- Prettier, if configured
+- Java Extension Pack when Selenium + Java is used
+- Playwright extension when Playwright is active
 
-`npm run test:headed`
+Install only extensions required by the project.
 
-Open the HTML report:
+## 6. Git
 
-`npm run report`
+Verify:
 
-The Playwright configuration uses `BASE_URL` from `.env` and generates HTML results.
+```powershell
+git --version
+```
 
-## GitHub helper
+Configure identity:
 
-The included `scripts/github-agent.ts` uses the GitHub REST API and `.env` values. It never prints the token. It is intentionally conservative: it refuses to use the configured base branch as the working branch and requires the requested changes to be reviewed before the PR workflow.
+```powershell
+git config --global user.name "Your Name"
+git config --global user.email "your-email@example.com"
+```
 
-## Validation
+Check:
 
-Run:
+```powershell
+git config --global --list
+```
 
-`npm run validate`
+## 7. GitHub
 
-This checks the required agents, configuration files, env policy, directories, and MCP configuration.
+Sign into GitHub from VS Code using the Accounts menu.
 
+Check the repository remote:
 
-## Manual test case formats
+```powershell
+git remote -v
+```
 
-A Jira request such as `Generate manual test cases for PLAT-2.` produces:
+For HTTPS Git authentication:
 
-- `tests/manual/PLAT-2_Manual_Test_Cases.md`
-- `tests/manual/PLAT-2_Manual_Test_Cases.csv`
-- `tests/manual/PLAT-2_Manual_Test_Cases.xlsx`
-- `tests/manual/PLAT-2_Manual_Test_Cases.qtest`
+```powershell
+git config --global credential.helper manager
+```
 
-No manual test-case output is written to the workspace root.
+Push:
 
-## Jira/Confluence integration is mandatory for generation
+```powershell
+git push -u origin main
+```
 
-The QA Test Case Generator must retrieve the Jira issue through MCP before generating test cases. It must not fall back to prior chat/session context, copied story text, or assumptions.
+GitHub does not accept a normal account password for Git HTTPS operations. Use GitHub-supported authentication or Git Credential Manager.
 
-If Jira MCP is unavailable, generation must stop and report the integration problem rather than producing a test-case set.
+Use a private repository for internal QA projects.
 
-Manual artifacts are physically saved under `tests/manual/` only:
-- `<JIRA_ID>_Manual_Test_Cases.md`
-- `<JIRA_ID>_Manual_Test_Cases.csv`
-- `<JIRA_ID>_Manual_Test_Cases.xlsx`
-- `<JIRA_ID>_Manual_Test_Cases.qtest`
+## 8. Node.js
 
-Use `npm run validate:manual -- PLAT-2` to verify their location.
+Install a Node.js LTS version supported by the project.
 
+Verify:
 
-## Manual test-case exporter
+```powershell
+node --version
+npm --version
+```
 
-The QA Test Case Generator uses the executable exporter:
+## 9. Install Project Dependencies
 
-`npm run export:manual -- <normalized-test-cases.json>`
+From the project root:
 
-The exporter physically writes and verifies MD, CSV, XLSX, and qTest files under `tests/manual/`. The agent must not claim completion until all four files exist.
+```powershell
+cd C:gptAIAgent
+npm install
+```
+
+For a clean installation using the lock file:
+
+```powershell
+npm ci
+```
+
+List available commands:
+
+```powershell
+npm run
+```
+
+## 10. TypeScript
+
+Verify:
+
+```powershell
+npx tsc --version
+```
+
+Build:
+
+```powershell
+npm run build
+```
+
+## 11. tsx
+
+If the project uses `tsx`:
+
+```powershell
+npx tsx --version
+```
+
+Run a TypeScript script:
+
+```powershell
+npx tsx scripts/diagnose-mcp.ts
+```
+
+Do not type a `.ts` path directly into PowerShell.
+
+Use:
+
+```powershell
+npx tsx C:gptAIAgent\scripts\diagnose-mcp.ts
+```
+
+or an npm script that points to it.
+
+## 12. Environment Variables
+
+Runtime credentials come only from:
+
+```text
+C:gptAIAgent\.env
+```
+
+Typical variables:
+
+```text
+JIRA_BASE_URL=
+JIRA_EMAIL=
+JIRA_API_TOKEN=
+
+CONFLUENCE_BASE_URL=
+CONFLUENCE_EMAIL=
+CONFLUENCE_API_TOKEN=
+```
+
+Never place secrets in source code, YAML, agent files, tests, reports, README, screenshots, commits, or chat.
+
+`.env.example` is documentation only.
+
+## 13. .gitignore
+
+At minimum:
+
+```gitignore
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+reports/
+tmp/
+```
+
+Verify:
+
+```powershell
+git status
+```
+
+`.env` must not appear as a file to commit.
+
+## 14. MCP Server
+
+The project MCP server is normally under:
+
+```text
+mcp-server/
+```
+
+Build:
+
+```powershell
+npm run build
+```
+
+Check Node:
+
+```powershell
+where.exe node
+```
+
+If the compiled server exists:
+
+```text
+dist/mcp-server/server.js
+```
+
+it can be started with:
+
+```powershell
+node C:gptAIAgent\dist\mcp-server\server.js
+```
+
+A long-running server may produce little or no console output while waiting for requests.
+
+Check:
+
+```text
+.vscode/mcp.json
+```
+
+if VS Code shows the MCP server as stopped.
+
+Restart VS Code after MCP configuration changes when required.
+
+## 15. MCP Diagnostics
+
+If available:
+
+```powershell
+npm run diagnose:mcp
+```
+
+The diagnostic should confirm variable presence without printing secret values.
+
+Example:
+
+```text
+Workspace root: C:gptAIAgent
+Root .env exists: true
+JIRA_BASE_URL: present
+JIRA_EMAIL: present
+JIRA_API_TOKEN: present
+CONFLUENCE_BASE_URL: present
+CONFLUENCE_EMAIL: present
+CONFLUENCE_API_TOKEN: present
+Secret values are never displayed.
+```
+
+## 16. Jira / Confluence Hard Stop
+
+Jira is the authoritative requirement source.
+
+The manual test-case generator must retrieve the actual Jira issue.
+
+If Jira retrieval fails, do not generate test cases from chat history or guessed requirements.
+
+Report that Jira integration is unavailable.
+
+Confluence provides supporting business/domain/process context. If Confluence fails, report the failure rather than silently substituting chat context.
+
+If Jira and Confluence conflict, Jira Acceptance Criteria take precedence, but report the conflict.
+
+## 17. Manual Test Case Generation
+
+Prompt:
+
+```text
+Generate manual test cases for PLAT-2.
+```
+
+The generator should retrieve:
+
+- Summary
+- Description
+- Acceptance Criteria
+- Relevant Jira information
+- Relevant Confluence context
+
+Acceptance Criteria are the primary expected-behavior source.
+
+Applicable techniques include:
+
+- Positive
+- Negative
+- Boundary Value Analysis
+- Equivalence Partitioning
+- Decision Table
+- State Transition
+- Use Case Testing
+- Error Guessing
+- Validation
+- Business Rules
+- Error Handling
+- End-to-End
+- Integration
+- Authentication
+- Authorization
+- Data variations
+
+Do not force a technique when the requirement does not support it.
+
+Every Acceptance Criterion must be covered.
+
+## 18. Manual Test Case Output
+
+For PLAT-2:
+
+```text
+tests/manual/PLAT-2_Manual_Test_Cases.md
+tests/manual/PLAT-2_Manual_Test_Cases.csv
+tests/manual/PLAT-2_Manual_Test_Cases.xlsx
+tests/manual/PLAT-2_Manual_Test_Cases.qtest
+```
+
+Each test case contains:
+
+```text
+Test Case ID
+Jira ID
+Acceptance Criterion ID
+Scenario
+Objective
+Test Type
+Test Design Technique
+Priority
+Preconditions
+Test Data
+Steps
+Expected Result
+Postconditions
+Requirement Traceability
+```
+
+All four formats must use one normalized dataset and remain synchronized.
+
+## 19. Excel
+
+The `.xlsx` file is an Excel-compatible review/import format.
+
+Install Microsoft Excel or Microsoft 365 if you need to open it.
+
+The workbook should contain:
+
+```text
+Test Cases
+```
+
+as its primary sheet.
+
+Review:
+
+- Test Case ID
+- Jira ID
+- Acceptance Criterion ID
+- Priority
+- Steps
+- Expected Results
+- Requirement Traceability
+
+Excel is a review format; Jira Acceptance Criteria remain the requirement source.
+
+## 20. CSV
+
+CSV is a tabular import/review format.
+
+The generated file should contain one test case per row with consistent representation of steps and expected results.
+
+## 21. qTest
+
+The `.qtest` output should be structured and import-friendly.
+
+Do not invent proprietary binary semantics.
+
+Preserve the same normalized test-case fields so they can be mapped during qTest import.
+
+## 22. Human Approval Gate
+
+Manual test cases must be reviewed and approved before automation.
+
+```text
+Jira
+  ↓
+Manual Tests
+  ↓
+Human Approval
+  ↓
+Automation
+```
+
+Only approved manual test cases are eligible for automation.
+
+## 23. Automation Technology Configuration
+
+The active automation technology is controlled by:
+
+```text
+config/technologies.yaml
+```
+
+Example Playwright configuration:
+
+```yaml
+automation:
+  active:
+    - Playwright
+    - TypeScript
+  architecture:
+    - Page Object Model
+    - Fixtures
+    - Reusable utilities
+```
+
+This means:
+
+```text
+Playwright + TypeScript
+```
+
+Example Selenium Java configuration:
+
+```yaml
+automation:
+  active:
+    - Selenium
+    - Java
+  architecture:
+    - Page Object Model
+    - Reusable utilities
+```
+
+This means:
+
+```text
+Selenium + Java
+```
+
+The automation agent must use the active configuration instead of hard-coding one framework.
+
+`future_options` are not active technologies.
+
+## 24. YAML Comments
+
+YAML comments use `#`:
+
+```yaml
+automation:
+  # Current automation technology
+  active:
+    - Selenium
+    - Java
+
+  # Architecture
+  architecture:
+    - Page Object Model
+    - Reusable utilities
+```
+
+## 25. Playwright and Selenium Coexistence
+
+Keep existing Playwright automation when testing Selenium.
+
+Recommended:
+
+```text
+tests/automation/generated/
+├── playwright/
+│   ├── tests/
+│   ├── pages/
+│   ├── objects/
+│   ├── actions/
+│   ├── test-data/
+│   ├── fixtures/
+│   └── utils/
+└── selenium/
+    ├── tests/
+    ├── pages/
+    ├── objects/
+    ├── actions/
+    ├── test-data/
+    ├── fixtures/
+    └── utils/
+```
+
+This prevents one technology from overwriting another.
+
+## 26. Page Object Model
+
+Automation must use Page Object Model.
+
+Separate:
+
+```text
+pages/
+objects/
+actions/
+test-data/
+fixtures/
+utils/
+tests/
+```
+
+### Pages
+
+Represent application pages and page-level behavior.
+
+Examples:
+
+```text
+LoginPage.java
+ProductsPage.java
+```
+
+or the equivalent TypeScript files.
+
+### Objects
+
+Contain UI object definitions/selectors.
+
+Examples:
+
+```text
+LoginObjects.java
+ProductsObjects.java
+```
+
+### Actions
+
+Contain reusable interactions/business actions.
+
+Examples:
+
+```text
+LoginActions.java
+ProductsActions.java
+```
+
+### Test Data
+
+Keep test data separate:
+
+```text
+test-data/
+```
+
+Credentials must not be hard-coded.
+
+### Fixtures
+
+Provide common setup/teardown.
+
+### Utilities
+
+Contain reusable framework utilities only when required.
+
+### Tests
+
+Contain test cases and traceability.
+
+## 27. Short Automation Prompt
+
+Use:
+
+```text
+Automate the approved test cases for PLAT-2.
+```
+
+The agent reads the architecture and technology from project configuration.
+
+## 28. Physical File Creation
+
+The generator must physically create files.
+
+It must not report:
+
+```text
+Files created
+```
+
+unless the files actually exist.
+
+Before reporting completion, verify the expected paths.
+
+## 29. Selenium + Java Installation
+
+When Selenium + Java is active:
+
+```yaml
+automation:
+  active:
+    - Selenium
+    - Java
+```
+
+Install a supported Java JDK.
+
+Verify:
+
+```powershell
+java -version
+javac -version
+```
+
+If Maven is used:
+
+```powershell
+mvn -version
+```
+
+A Maven project normally contains:
+
+```text
+pom.xml
+```
+
+Use the project's dependency management rather than manually downloading Selenium JAR files.
+
+## 30. Selenium Browser Setup
+
+Install the browser required by the tests, such as Chrome, Edge, or Firefox.
+
+Use a Selenium/WebDriver management approach compatible with the project's Selenium version.
+
+Do not commit browser driver binaries unless the project explicitly requires them.
+
+## 31. Playwright Installation
+
+When Playwright + TypeScript is active:
+
+```powershell
+npx playwright --version
+```
+
+If browser binaries are required:
+
+```powershell
+npx playwright install
+```
+
+Use the versions already defined in `package.json` and `package-lock.json`.
+
+## 32. Automation Command
+
+When implemented:
+
+```powershell
+npm run qa:automation -- PLAT-2
+```
+
+The command should:
+
+1. Read `config/technologies.yaml`.
+2. Determine the active technology/language.
+3. Read approved manual tests.
+4. Generate matching automation.
+5. Use POM.
+6. Separate pages, objects, actions, test data, fixtures, and utilities.
+7. Preserve Jira/test-case traceability.
+8. Physically create files.
+9. Verify the files.
+10. Report the actual paths.
+
+## 33. Execution
+
+Possible project command:
+
+```powershell
+npm run qa:test -- PLAT-2
+```
+
+For Playwright, the project may use:
+
+```powershell
+npx playwright test
+```
+
+For Selenium Java with Maven:
+
+```powershell
+mvn test
+```
+
+Use the command actually configured by the project.
+
+## 34. Reports
+
+Keep generated reports under:
+
+```text
+reports/
+```
+
+Never include credentials in reports.
+
+## 35. Troubleshooting
+
+### Missing npm script
+
+If:
+
+```text
+npm error Missing script
+```
+
+run:
+
+```powershell
+npm run
+```
+
+Then inspect `package.json`.
+
+### Missing TypeScript module
+
+Check:
+
+```powershell
+Test-Path C:gptAIAgent\scripts\your-script.ts
+```
+
+Run TypeScript scripts using:
+
+```powershell
+npx tsx path	o\script.ts
+```
+
+### MCP stopped
+
+Check:
+
+```powershell
+where.exe node
+npm run build
+```
+
+Then verify:
+
+```text
+dist/mcp-server/server.js
+.vscode/mcp.json
+```
+
+### GitHub push authentication
+
+Check:
+
+```powershell
+git remote -v
+git status
+```
+
+Configure:
+
+```powershell
+git config --global credential.helper manager
+```
+
+Then:
+
+```powershell
+git push -u origin main
+```
+
+## 36. Git Workflow
+
+```powershell
+git status
+git add .
+git commit -m "Update QA automation framework"
+git push
+```
+
+Never commit `.env`.
+
+## 37. Daily Workflow
+
+```powershell
+cd C:gptAIAgent
+npm install
+npm run build
+npm run diagnose:mcp
+```
+
+Generate manual tests:
+
+```powershell
+npm run qa:testcases -- PLAT-2
+```
+
+Review and approve.
+
+Select technology in:
+
+```text
+config/technologies.yaml
+```
+
+Generate automation:
+
+```powershell
+npm run qa:automation -- PLAT-2
+```
+
+Execute:
+
+```powershell
+npm run qa:test -- PLAT-2
+```
+
+Analyze:
+
+```powershell
+npm run qa:analyze -- PLAT-2
+```
+
+Review:
+
+```text
+reports/
+```
+
+Commit:
+
+```powershell
+git add .
+git commit -m "Update QA framework"
+git push
+```
+
+## 38. End-to-End Checklist
+
+```text
+[ ] VS Code installed
+[ ] Git installed
+[ ] Node.js installed
+[ ] Required VS Code extensions installed
+[ ] Java installed if Selenium + Java is used
+[ ] Maven installed if required
+[ ] Browser installed
+[ ] Project opened
+[ ] npm install/npm ci completed
+[ ] .env configured
+[ ] .env ignored
+[ ] MCP configured
+[ ] MCP running
+[ ] npm run build passes
+[ ] Jira retrieval works
+[ ] Confluence retrieval works
+[ ] Manual test cases generated
+[ ] Excel file opens
+[ ] Human approval completed
+[ ] technologies.yaml configured
+[ ] Automation generated
+[ ] Automation files physically verified
+[ ] Tests executed
+[ ] Reports reviewed
+[ ] Git status reviewed
+[ ] Secrets excluded
+[ ] GitHub push completed
+```
+
+## 39. Architecture Summary
+
+```text
+Jira + Confluence
+        ↓
+Manual Test Generator
+        ↓
+Normalized Test Dataset
+        ↓
+MD / CSV / XLSX / qTest
+        ↓
+Human Approval
+        ↓
+Automation Generator
+        ↓
+config/technologies.yaml
+        ↓
+Playwright + TypeScript
+        OR
+Selenium + Java
+        OR
+another configured technology
+        ↓
+POM
+├── Pages
+├── Objects
+├── Actions
+├── Test Data
+├── Fixtures
+├── Utilities
+└── Tests
+        ↓
+Execution
+        ↓
+Reports
+```
+
+The goal is one approved requirement/test dataset that can drive multiple automation technologies without rewriting the QA process.
