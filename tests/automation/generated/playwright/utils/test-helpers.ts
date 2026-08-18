@@ -1,0 +1,48 @@
+/**
+ * Utility function to extract error messages from various possible DOM structures
+ */
+export async function getErrorMessageText(page: any): Promise<string> {
+  const errorLocators = [
+    page.locator('[role="alert"]'),
+    page.locator('.error'),
+    page.locator('.alert-danger'),
+    page.locator('[class*="error-message"]'),
+  ];
+
+  for (const locator of errorLocators) {
+    try {
+      if (await locator.isVisible().catch(() => false)) {
+        return await locator.textContent().catch(() => "");
+      }
+    } catch {
+      // Continue to next locator
+    }
+  }
+
+  return "";
+}
+
+/**
+ * Utility to wait for page navigation with timeout
+ */
+export async function waitForPageTransition(page: any, timeoutMs: number = 5000): Promise<void> {
+  try {
+    await page.waitForLoadState("domcontentloaded", { timeout: timeoutMs });
+  } catch {
+    // Page might have already loaded
+  }
+}
+
+/**
+ * Utility to verify user is on login page
+ */
+export function isLoginPageUrl(url: string): boolean {
+  return /.*login.*/i.test(url);
+}
+
+/**
+ * Utility to verify user is on products/dashboard page
+ */
+export function isProductsPageUrl(url: string): boolean {
+  return /.*(?:products|home|dashboard).*/i.test(url);
+}

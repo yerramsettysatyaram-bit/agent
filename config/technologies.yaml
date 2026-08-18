@@ -1,0 +1,22 @@
+automation:
+  # Current automation technology
+  active:
+    #- Playwright
+    #- TypeScript
+      - Selenium
+      - Java
+  architecture:
+   # Architecture used by the automation
+    - Page Object Model
+    - Fixtures
+    - Reusable utilities
+    - Playwright HTML reporting
+  future_options:
+    # Technologies to consider later
+    - Selenium
+    - WebdriverIO
+    - Cypress
+    - Java
+    - Python
+    - UFT
+    - Katalon

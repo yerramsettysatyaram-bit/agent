@@ -1,0 +1,20 @@
+[
+  {
+    "testCaseId": "TC-SMOKE-001",
+    "jiraId": "SMOKE",
+    "acceptanceCriterionId": "AC-1",
+    "scenario": "Smoke export",
+    "objective": "Validate exporter",
+    "testType": "Positive",
+    "testDesignTechnique": "Equivalence Partitioning",
+    "priority": "Medium",
+    "preconditions": "None",
+    "testData": "N/A",
+    "steps": [
+      "Perform smoke action"
+    ],
+    "expectedResult": "Expected outcome",
+    "postconditions": "None",
+    "requirementTraceability": "SMOKE-AC-1"
+  }
+]

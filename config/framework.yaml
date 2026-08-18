@@ -1,0 +1,11 @@
+framework:
+  name: qa-ai-agent-framework-poc
+  runtime_env_file: .env
+  runtime_env_policy: root-only
+  env_template: .env.example
+  never_load_env_template: true
+  manual_tests_path: tests/manual
+  generated_automation_path: tests/automation/generated
+  reports_path: reports
+  active_automation: playwright-typescript
+  branch_policy: feature-branch-and-pr

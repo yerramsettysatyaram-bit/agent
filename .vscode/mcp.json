@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "qa-jira-confluence": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\1gptAIAgent\\dist\\mcp-server\\server.js"
+      ],
+      "cwd": "C:\\1gptAIAgent",
+      "env": {
+        "MCP_WORKSPACE_ROOT": "C:\\1gptAIAgent"
+      }
+    }
+  }
+}
