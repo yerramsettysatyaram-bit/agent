@@ -1,0 +1,10 @@
+com\plato\qa\actions\ProductsActions.class
+com\plato\qa\pages\LoginPage.class
+com\plato\qa\testdata\PLAT2LoginTestData.class
+com\plato\qa\pages\ProductsPage.class
+com\plato\qa\objects\ProductsObjects.class
+com\plato\qa\actions\LoginActions.class
+com\plato\qa\utils\ConfigLoader.class
+com\plato\qa\utils\WaitUtils.class
+com\plato\qa\objects\LoginObjects.class
+com\plato\qa\utils\DriverUtils.class

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [PLAT-2 Test Suite]" guice-stage="DEVELOPMENT" verbose="0">
+  <test thread-count="5" name="PLAT-2 Login Tests(failed)" verbose="0">
+    <classes>
+      <class name="com.plato.qa.PLAT2Test">
+        <methods>
+          <include name="testTC_PLAT2_003_ValidUsernameInvalidPassword"/>
+          <include name="testTC_PLAT2_011_LongUsernameHandling"/>
+          <include name="testTC_PLAT2_006_ValidUsernameEmptyPassword"/>
+          <include name="testTC_PLAT2_010_SQLInjectionAttempt"/>
+          <include name="testTC_PLAT2_013_LoginButtonStateTransition"/>
+          <include name="testTC_PLAT2_007_BothFieldsEmpty"/>
+          <include name="tearDown"/>
+          <include name="testTC_PLAT2_012_LongPasswordHandling"/>
+          <include name="testTC_PLAT2_014_ProductsPageContent"/>
+          <include name="testTC_PLAT2_002_InvalidUsernameValidPassword"/>
+          <include name="setUp"/>
+          <include name="testTC_PLAT2_005_EmptyUsernameValidPassword"/>
+          <include name="testTC_PLAT2_009_PasswordWithSpecialCharacters"/>
+          <include name="testTC_PLAT2_015_ErrorMessageVisibility"/>
+          <include name="testTC_PLAT2_004_BothInvalidCredentials"/>
+          <include name="testTC_PLAT2_001_SuccessfulLoginWithValidCredentials"/>
+          <include name="testTC_PLAT2_008_UsernameWithSpecialCharacters"/>
+        </methods>
+      </class> <!-- com.plato.qa.PLAT2Test -->
+    </classes>
+  </test> <!-- PLAT-2 Login Tests(failed) -->
+</suite> <!-- Failed suite [PLAT-2 Test Suite] -->
