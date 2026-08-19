@@ -9,3 +9,4 @@ framework:
   reports_path: reports
   active_automation: playwright-typescript
   branch_policy: feature-branch-and-pr
+

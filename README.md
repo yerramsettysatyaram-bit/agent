@@ -1,135 +1,74 @@
-# QA AI Agent Framework POC
+ # QA Automation Agent
 
-Configuration-driven QA framework for Jira/Confluence requirement retrieval, manual test-case generation, human approval, automation generation, execution, reporting, and defect analysis.
+A reusable QA automation setup for executing and reporting automated tests using AI-assisted test execution.
 
-## 1. Workflow
+This setup supports multiple automation stacks, including:
 
-```text
-Jira / Confluence
-      ↓
-QA Test Case Generator
-      ↓
-tests/manual/
-      ↓
-Human Review / Approval
-      ↓
-QA Test Automation Generator
-      ↓
-config/technologies.yaml
-      ↓
-Playwright + TypeScript / Selenium + Java / other configured technology
-      ↓
-Page Object Model
-      ├── pages/
-      ├── objects/
-      ├── actions/
-      ├── test-data/
-      ├── fixtures/
-      └── utils/
-      ↓
-Tests
-      ↓
-Reports
-```
+* Selenium + Java + Maven + TestNG
+* Playwright + Node.js
+* Other automation frameworks where the project provides a standard test command
 
-## 2. Agents
+The QA execution agent automatically locates the automation project, determines the framework, executes the tests, captures evidence, and generates reports.
 
-The framework uses AI agents directly. No npm command mapping is required for the agents.
+---
 
-The primary agents are:
+# 1. Prerequisites
 
-- `qa-test-case-generator.agent.md` — Jira/Confluence requirement to manual test cases
-- `qa-test-automation-generator.agent.md` — approved manual tests to automation
-- `qa-test-execution.agent.md` — execute generated automation
-- `qa-defect-analyzer.agent.md` — analyze automation failures and defects
-- `qa-github-agent.agent.md` — GitHub-related workflow
+Install the following software on the machine where the automation project will be executed.
 
-Agents are invoked directly through the configured agent interface. The project does not require `npm run qa:*` commands for these agents.
+## Required
 
-## 3. Recommended Project Structure
+* Visual Studio Code
+* Git
+* Java JDK — required for Selenium Java
+* Apache Maven — required for Selenium Java/Maven projects
+* Node.js — required for Playwright
+* npm — installed with Node.js
 
-```text
-1gptAIAgent/
-├── .github/
-│   └── agents/
-│       ├── qa-defect-analyzer.agent.md
-│       ├── qa-github-agent.agent.md
-│       ├── qa-test-automation-generator.agent.md
-│       ├── qa-test-case-generator.agent.md
-│       └── qa-test-execution.agent.md
-├── .vscode/
-│   └── mcp.json
-├── config/
-│   ├── environments.yaml
-│   ├── framework.yaml
-│   └── technologies.yaml
-├── docs/
-├── mcp-server/
-├── scripts/
-├── tests/
-│   ├── manual/
-│   └── automation/
-│       └── generated/
-│           ├── playwright/
-│           └── selenium/
-├── reports/
-├── tmp/
-├── .env
-├── .env.example
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-└── README.md
-```
+## Optional
 
-## 4. Installation Prerequisites
+* Chrome or Microsoft Edge for Selenium
+* VS Code extensions for Java
+* VS Code extensions for Playwright
+* GitHub Copilot / AI coding agent, if the project uses an AI coding agent
 
-Install:
+---
 
-- Visual Studio Code
-- Git for Windows
-- Node.js LTS
-- Java JDK when Selenium + Java is used
-- Maven when the Selenium Java project uses Maven
-- Required browser(s)
-- Required VS Code extensions
+# 2. Install Visual Studio Code
 
-Use PowerShell, Windows Terminal, or Git Bash.
+Download and install Visual Studio Code from:
 
-## 5. Visual Studio Code
+https://code.visualstudio.com/
 
-Install VS Code, then open:
-
-```text
-C:gptAIAgent
-```
-
-From a terminal:
+After installation, verify:
 
 ```powershell
-cd C:gptAIAgent
-code .
+code --version
 ```
 
-If `code` is unavailable, use:
+Recommended VS Code extensions:
 
-```text
-File → Open Folder → C:gptAIAgent
-```
+### Java
 
-Recommended extensions:
+* Extension Pack for Java
+* TestNG support
 
-- GitHub Pull Requests and Issues
-- YAML
-- ESLint, if configured
-- Prettier, if configured
-- Java Extension Pack when Selenium + Java is used
-- Playwright extension when Playwright is active
+### Playwright
 
-Install only extensions required by the project.
+* Playwright Test for VS Code
 
-## 6. Git
+### General
+
+* GitHub Pull Requests and Issues
+* GitLens, if required
+
+---
+
+# 3. Install Git
+
+Install Git for Windows:
+
+https://git-scm.com/download/win
 
 Verify:
 
@@ -137,48 +76,73 @@ Verify:
 git --version
 ```
 
-Configure identity:
+Example:
 
-```powershell
-git config --global user.name "Your Name"
-git config --global user.email "your-email@example.com"
+```text
+git version 2.x.x
 ```
 
-Check:
+---
+
+# 4. Install Java
+
+Selenium Java projects require a JDK.
+
+Verify:
 
 ```powershell
-git config --global --list
+java -version
 ```
 
-## 7. GitHub
-
-Sign into GitHub from VS Code using the Accounts menu.
-
-Check the repository remote:
+Also verify:
 
 ```powershell
-git remote -v
+javac -version
 ```
 
-For HTTPS Git authentication:
+For a Maven project, make sure Maven is using the intended Java installation.
+
+Verify:
 
 ```powershell
-git config --global credential.helper manager
+mvn -version
 ```
 
-Push:
+Example:
+
+```text
+Apache Maven 3.x.x
+Java version: xx.x.x
+OS: Windows 11 amd64
+```
+
+---
+
+# 5. Install Apache Maven
+
+Maven is required for Java/Maven automation projects.
+
+Download Maven from:
+
+https://maven.apache.org/download.cgi
+
+After installation, add Maven's `bin` directory to the Windows PATH.
+
+Verify:
 
 ```powershell
-git push -u origin main
+mvn -version
 ```
 
-GitHub does not accept a normal account password for Git HTTPS operations. Use GitHub-supported authentication or Git Credential Manager.
+---
 
-Use a private repository for internal QA projects.
+# 6. Install Node.js
 
-## 8. Node.js
+Node.js is required for Playwright and other JavaScript/TypeScript automation projects.
 
-Install a Node.js LTS version supported by the project.
+Download the LTS version from:
+
+https://nodejs.org/
 
 Verify:
 
@@ -187,827 +151,1055 @@ node --version
 npm --version
 ```
 
-## 9. Install Project Dependencies
+---
 
-From the project root:
+# 7. Install Playwright
+
+For an existing Playwright project, open a terminal at the project root.
+
+Install dependencies:
 
 ```powershell
-cd C:gptAIAgent
 npm install
 ```
 
-For a clean installation using the lock file:
-
-```powershell
-npm ci
-```
-
-List available commands:
-
-```powershell
-npm run
-```
-
-## 10. TypeScript
-
-Verify:
-
-```powershell
-npx tsc --version
-```
-
-Build:
-
-```powershell
-npm run build
-```
-
-## 11. tsx
-
-If the project uses `tsx`:
-
-```powershell
-npx tsx --version
-```
-
-Run a TypeScript script:
-
-```powershell
-npx tsx scripts/diagnose-mcp.ts
-```
-
-Do not type a `.ts` path directly into PowerShell.
-
-Use:
-
-```powershell
-npx tsx C:gptAIAgent\scripts\diagnose-mcp.ts
-```
-
-or an npm script that points to it.
-
-## 12. Environment Variables
-
-Runtime credentials come only from:
-
-```text
-C:gptAIAgent\.env
-```
-
-Typical variables:
-
-```text
-JIRA_BASE_URL=
-JIRA_EMAIL=
-JIRA_API_TOKEN=
-
-CONFLUENCE_BASE_URL=
-CONFLUENCE_EMAIL=
-CONFLUENCE_API_TOKEN=
-```
-
-Never place secrets in source code, YAML, agent files, tests, reports, README, screenshots, commits, or chat.
-
-`.env.example` is documentation only.
-
-## 13. .gitignore
-
-At minimum:
-
-```gitignore
-.env
-.env.*
-!.env.example
-
-node_modules/
-dist/
-reports/
-tmp/
-```
-
-Verify:
-
-```powershell
-git status
-```
-
-`.env` must not appear as a file to commit.
-
-## 14. MCP Server
-
-The project MCP server is normally under:
-
-```text
-mcp-server/
-```
-
-Build:
-
-```powershell
-npm run build
-```
-
-Check Node:
-
-```powershell
-where.exe node
-```
-
-If the compiled server exists:
-
-```text
-dist/mcp-server/server.js
-```
-
-it can be started with:
-
-```powershell
-node C:gptAIAgent\dist\mcp-server\server.js
-```
-
-A long-running server may produce little or no console output while waiting for requests.
-
-Check:
-
-```text
-.vscode/mcp.json
-```
-
-if VS Code shows the MCP server as stopped.
-
-Restart VS Code after MCP configuration changes when required.
-
-## 15. MCP Diagnostics
-
-If available:
-
-```powershell
-npm run diagnose:mcp
-```
-
-The diagnostic should confirm variable presence without printing secret values.
-
-Example:
-
-```text
-Workspace root: C:gptAIAgent
-Root .env exists: true
-JIRA_BASE_URL: present
-JIRA_EMAIL: present
-JIRA_API_TOKEN: present
-CONFLUENCE_BASE_URL: present
-CONFLUENCE_EMAIL: present
-CONFLUENCE_API_TOKEN: present
-Secret values are never displayed.
-```
-
-## 16. Jira / Confluence Hard Stop
-
-Jira is the authoritative requirement source.
-
-The manual test-case generator must retrieve the actual Jira issue.
-
-If Jira retrieval fails, do not generate test cases from chat history or guessed requirements.
-
-Report that Jira integration is unavailable.
-
-Confluence provides supporting business/domain/process context. If Confluence fails, report the failure rather than silently substituting chat context.
-
-If Jira and Confluence conflict, Jira Acceptance Criteria take precedence, but report the conflict.
-
-## 17. Manual Test Case Generation
-
-Prompt:
-
-```text
-Generate manual test cases for PLAT-2.
-```
-
-The generator should retrieve:
-
-- Summary
-- Description
-- Acceptance Criteria
-- Relevant Jira information
-- Relevant Confluence context
-
-Acceptance Criteria are the primary expected-behavior source.
-
-Applicable techniques include:
-
-- Positive
-- Negative
-- Boundary Value Analysis
-- Equivalence Partitioning
-- Decision Table
-- State Transition
-- Use Case Testing
-- Error Guessing
-- Validation
-- Business Rules
-- Error Handling
-- End-to-End
-- Integration
-- Authentication
-- Authorization
-- Data variations
-
-Do not force a technique when the requirement does not support it.
-
-Every Acceptance Criterion must be covered.
-
-## 18. Manual Test Case Output
-
-For PLAT-2:
-
-```text
-tests/manual/PLAT-2_Manual_Test_Cases.md
-tests/manual/PLAT-2_Manual_Test_Cases.csv
-tests/manual/PLAT-2_Manual_Test_Cases.xlsx
-tests/manual/PLAT-2_Manual_Test_Cases.qtest
-```
-
-Each test case contains:
-
-```text
-Test Case ID
-Jira ID
-Acceptance Criterion ID
-Scenario
-Objective
-Test Type
-Test Design Technique
-Priority
-Preconditions
-Test Data
-Steps
-Expected Result
-Postconditions
-Requirement Traceability
-```
-
-All four formats must use one normalized dataset and remain synchronized.
-
-## 19. Excel
-
-The `.xlsx` file is an Excel-compatible review/import format.
-
-Install Microsoft Excel or Microsoft 365 if you need to open it.
-
-The workbook should contain:
-
-```text
-Test Cases
-```
-
-as its primary sheet.
-
-Review:
-
-- Test Case ID
-- Jira ID
-- Acceptance Criterion ID
-- Priority
-- Steps
-- Expected Results
-- Requirement Traceability
-
-Excel is a review format; Jira Acceptance Criteria remain the requirement source.
-
-## 20. CSV
-
-CSV is a tabular import/review format.
-
-The generated file should contain one test case per row with consistent representation of steps and expected results.
-
-## 21. qTest
-
-The `.qtest` output should be structured and import-friendly.
-
-Do not invent proprietary binary semantics.
-
-Preserve the same normalized test-case fields so they can be mapped during qTest import.
-
-## 22. Human Approval Gate
-
-Manual test cases must be reviewed and approved before automation.
-
-```text
-Jira
-  ↓
-Manual Tests
-  ↓
-Human Approval
-  ↓
-Automation
-```
-
-Only approved manual test cases are eligible for automation.
-
-## 23. Automation Technology Configuration
-
-The active automation technology is controlled by:
-
-```text
-config/technologies.yaml
-```
-
-Example Playwright configuration:
-
-```yaml
-automation:
-  active:
-    - Playwright
-    - TypeScript
-  architecture:
-    - Page Object Model
-    - Fixtures
-    - Reusable utilities
-```
-
-This means:
-
-```text
-Playwright + TypeScript
-```
-
-Example Selenium Java configuration:
-
-```yaml
-automation:
-  active:
-    - Selenium
-    - Java
-  architecture:
-    - Page Object Model
-    - Reusable utilities
-```
-
-This means:
-
-```text
-Selenium + Java
-```
-
-The automation agent must use the active configuration instead of hard-coding one framework.
-
-`future_options` are not active technologies.
-
-## 24. YAML Comments
-
-YAML comments use `#`:
-
-```yaml
-automation:
-  # Current automation technology
-  active:
-    - Selenium
-    - Java
-
-  # Architecture
-  architecture:
-    - Page Object Model
-    - Reusable utilities
-```
-
-## 25. Playwright and Selenium Coexistence
-
-Keep existing Playwright automation when testing Selenium.
-
-Recommended:
-
-```text
-tests/automation/generated/
-├── playwright/
-│   ├── tests/
-│   ├── pages/
-│   ├── objects/
-│   ├── actions/
-│   ├── test-data/
-│   ├── fixtures/
-│   └── utils/
-└── selenium/
-    ├── tests/
-    ├── pages/
-    ├── objects/
-    ├── actions/
-    ├── test-data/
-    ├── fixtures/
-    └── utils/
-```
-
-This prevents one technology from overwriting another.
-
-## 26. Page Object Model
-
-Automation must use Page Object Model.
-
-Separate:
-
-```text
-pages/
-objects/
-actions/
-test-data/
-fixtures/
-utils/
-tests/
-```
-
-### Pages
-
-Represent application pages and page-level behavior.
-
-Examples:
-
-```text
-LoginPage.java
-ProductsPage.java
-```
-
-or the equivalent TypeScript files.
-
-### Objects
-
-Contain UI object definitions/selectors.
-
-Examples:
-
-```text
-LoginObjects.java
-ProductsObjects.java
-```
-
-### Actions
-
-Contain reusable interactions/business actions.
-
-Examples:
-
-```text
-LoginActions.java
-ProductsActions.java
-```
-
-### Test Data
-
-Keep test data separate:
-
-```text
-test-data/
-```
-
-Credentials must not be hard-coded.
-
-### Fixtures
-
-Provide common setup/teardown.
-
-### Utilities
-
-Contain reusable framework utilities only when required.
-
-### Tests
-
-Contain test cases and traceability.
-
-## 27. Short Automation Prompt
-
-Use:
-
-```text
-Automate the approved test cases for PLAT-2.
-```
-
-The agent reads the architecture and technology from project configuration.
-
-## 28. Physical File Creation
-
-The generator must physically create files.
-
-It must not report:
-
-```text
-Files created
-```
-
-unless the files actually exist.
-
-Before reporting completion, verify the expected paths.
-
-## 29. Selenium + Java Installation
-
-When Selenium + Java is active:
-
-```yaml
-automation:
-  active:
-    - Selenium
-    - Java
-```
-
-Install a supported Java JDK.
-
-Verify:
-
-```powershell
-java -version
-javac -version
-```
-
-If Maven is used:
-
-```powershell
-mvn -version
-```
-
-A Maven project normally contains:
-
-```text
-pom.xml
-```
-
-Use the project's dependency management rather than manually downloading Selenium JAR files.
-
-## 30. Selenium Browser Setup
-
-Install the browser required by the tests, such as Chrome, Edge, or Firefox.
-
-Use a Selenium/WebDriver management approach compatible with the project's Selenium version.
-
-Do not commit browser driver binaries unless the project explicitly requires them.
-
-## 31. Playwright Installation
-
-When Playwright + TypeScript is active:
-
-```powershell
-npx playwright --version
-```
-
-If browser binaries are required:
+Install Playwright browsers:
 
 ```powershell
 npx playwright install
 ```
 
-Use the versions already defined in `package.json` and `package-lock.json`.
-
-## 32. Automation Command
-
-When implemented:
+For Chromium only:
 
 ```powershell
-npm run qa:automation -- PLAT-2
+npx playwright install chromium
 ```
 
-The command should:
-
-1. Read `config/technologies.yaml`.
-2. Determine the active technology/language.
-3. Read approved manual tests.
-4. Generate matching automation.
-5. Use POM.
-6. Separate pages, objects, actions, test data, fixtures, and utilities.
-7. Preserve Jira/test-case traceability.
-8. Physically create files.
-9. Verify the files.
-10. Report the actual paths.
-
-## 33. Execution
-
-Possible project command:
+Verify:
 
 ```powershell
-npm run qa:test -- PLAT-2
+npx playwright --version
 ```
 
-For Playwright, the project may use:
+---
+
+# 8. Clone or Open the Automation Project
+
+Clone the project:
+
+```powershell
+git clone <repository-url>
+```
+
+Move into the project:
+
+```powershell
+cd <project-folder>
+```
+
+Or open the existing project in VS Code:
+
+```powershell
+code .
+```
+
+---
+
+# 9. Project Root
+
+The QA execution agent must identify the automation project's root automatically.
+
+Typical project indicators include:
+
+## Selenium / Java
+
+```text
+pom.xml
+src/
+  main/
+  test/
+```
+
+## Playwright
+
+```text
+package.json
+playwright.config.ts
+tests/
+```
+
+or:
+
+```text
+package.json
+playwright.config.js
+tests/
+```
+
+The agent should not require a hard-coded path such as:
+
+```text
+C:\1gptAIAgent\tests\automation\generated\selenium
+```
+
+It should locate the appropriate project automatically.
+
+---
+
+# 10. Environment Configuration
+
+Environment-specific values must not be hard-coded into the automation framework.
+
+Use a `.env` file where the project supports environment configuration.
+
+Example:
+
+```text
+BASE_URL=https://www.example.com
+HEADLESS=true
+BROWSER=chrome
+```
+
+For Playwright, the project may use its own environment/configuration mechanism.
+
+For Selenium Java, the application may use:
+
+```text
+.env
+```
+
+or Windows environment variables.
+
+Example PowerShell:
+
+```powershell
+$env:BASE_URL="https://www.example.com"
+```
+
+Verify:
+
+```powershell
+$env:BASE_URL
+```
+
+Do not commit secrets, passwords, tokens, API keys, or `.env` files to Git.
+
+---
+
+# 11. Headless Execution
+
+Headless execution should be controlled through configuration rather than hard-coded into the test cases.
+
+Example:
+
+```text
+HEADLESS=true
+```
+
+For visible browser execution:
+
+```text
+HEADLESS=false
+```
+
+When the user specifically wants to see the application during execution, use:
+
+```text
+HEADLESS=false
+```
+
+The framework-specific implementation must read this value and configure the browser accordingly.
+
+---
+
+# 12. QA Execution Agent
+
+The common QA execution agent should be placed under:
+
+```text
+.github/
+└── agents/
+    └── qa-test-execution.agent.md
+```
+
+The agent contains the common execution rules.
+
+It should be framework-independent wherever possible.
+
+The agent is responsible for:
+
+1. Locate the automation project.
+2. Identify the automation framework.
+3. Locate the appropriate project configuration.
+4. Read environment configuration.
+5. Clean the previous execution when requested.
+6. Execute the approved tests.
+7. Run in headless or headed mode according to configuration.
+8. Capture screenshots for applicable test cases.
+9. Capture execution duration.
+10. Generate test-case-level results.
+11. Generate a global execution report.
+12. Record pass/fail/skipped status.
+13. Record failure reasons.
+14. Report the location of generated artifacts.
+15. Return a concise execution summary.
+
+---
+
+# 13. Framework Detection
+
+The agent should determine the framework from the project structure.
+
+## Selenium Java / Maven
+
+Look for:
+
+```text
+pom.xml
+```
+
+Typical execution:
+
+```powershell
+mvn clean test
+```
+
+The agent should execute Maven from the directory containing `pom.xml`.
+
+It must not run Maven from a parent directory that does not contain the project's `pom.xml`.
+
+Example:
+
+```powershell
+cd <selenium-project-root>
+mvn clean test
+```
+
+---
+
+## Playwright
+
+Look for:
+
+```text
+package.json
+```
+
+and:
+
+```text
+playwright.config.ts
+```
+
+or:
+
+```text
+playwright.config.js
+```
+
+Typical execution:
+
+```powershell
+npm install
+npx playwright test
+```
+
+Headless:
 
 ```powershell
 npx playwright test
 ```
 
-For Selenium Java with Maven:
+Headed:
 
 ```powershell
-mvn test
+npx playwright test --headed
 ```
 
-Use the command actually configured by the project.
+---
 
-## 34. Reports
+# 14. Do Not Hard-Code Framework Commands
 
-Keep generated reports under:
+The agent must not assume that every project uses Maven.
+
+Examples:
+
+| Framework     | Project Indicator                  | Typical Command       |
+| ------------- | ---------------------------------- | --------------------- |
+| Selenium Java | `pom.xml`                          | `mvn clean test`      |
+| Playwright    | `package.json` + Playwright config | `npx playwright test` |
+| Cypress       | `package.json` + Cypress config    | `npx cypress run`     |
+
+The agent should identify the framework first and then use the appropriate execution mechanism.
+
+If the framework cannot be determined safely, the agent should report that instead of guessing.
+
+---
+
+# 15. Test Execution
+
+The preferred user command should remain simple.
+
+Example:
+
+```text
+Run PLAT-2 tests
+```
+
+The agent should obtain the detailed execution behavior from:
+
+```text
+.github/agents/qa-test-execution.agent.md
+```
+
+The user should not need to provide a long prompt every time.
+
+For example, the user should not have to repeatedly specify:
+
+```text
+Execute the approved PLAT-2 automation tests using the QA test execution instructions. Clean the previous execution, run the tests, capture screenshots and generate the complete reports.
+```
+
+The agent instructions should already define those requirements.
+
+---
+
+# 16. Clean Previous Execution
+
+When starting a new execution, the agent should clean previous generated execution artifacts where appropriate.
+
+Examples:
+
+## Maven
+
+```powershell
+mvn clean test
+```
+
+The `clean` phase removes the previous Maven `target` directory.
+
+## Playwright
+
+The agent should clean only generated execution artifacts that are safe to remove.
+
+Do not delete:
+
+* source code
+* test cases
+* configuration
+* `.env`
+* test data
+* project dependencies unless explicitly requested
+
+---
+
+# 17. Reporting Requirements
+
+Every execution should generate two levels of reporting.
+
+## Global Report
+
+A single report summarizing the complete execution.
+
+Example:
 
 ```text
 reports/
+├── global/
+│   └── execution-report.html
 ```
 
-Never include credentials in reports.
+The global report should contain:
 
-## 35. Troubleshooting
+* Project
+* Application URL
+* Framework
+* Execution date/time
+* Start time
+* End time
+* Total execution time
+* Total test cases
+* Passed
+* Failed
+* Skipped
+* Pass percentage
+* Failed test case IDs
+* Failure reasons
+* Links to screenshots/evidence
 
-### Missing npm script
+---
 
-If:
+# 18. Test Case Reports
+
+Each test case should have its own folder.
+
+The folder name should use the **test case ID**, not the complete test method name.
+
+Example:
 
 ```text
-npm error Missing script
+reports/
+├── global/
+│   └── execution-report.html
+│
+├── TC001/
+│   ├── report.html
+│   ├── screenshot.png
+│   └── execution.log
+│
+├── TC002/
+│   ├── report.html
+│   ├── screenshot.png
+│   └── execution.log
+│
+└── TC003/
+    ├── report.html
+    ├── screenshot.png
+    └── execution.log
 ```
 
-run:
-
-```powershell
-npm run
-```
-
-Then inspect `package.json`.
-
-### Missing TypeScript module
-
-Check:
-
-```powershell
-Test-Path C:gptAIAgent\scripts\your-script.ts
-```
-
-Run TypeScript scripts using:
-
-```powershell
-npx tsx path	o\script.ts
-```
-
-### MCP stopped
-
-Check:
-
-```powershell
-where.exe node
-npm run build
-```
-
-Then verify:
+Do not create folders such as:
 
 ```text
-dist/mcp-server/server.js
-.vscode/mcp.json
+PLAT2LoginTest_verifyUserCanLoginWithValidCredentialsAndPassword...
 ```
 
-### GitHub push authentication
+Use:
 
-Check:
-
-```powershell
-git remote -v
-git status
+```text
+TC001
 ```
 
-Configure:
+or the actual test case ID defined by the project.
+
+---
+
+# 19. Screenshot Requirements
+
+Screenshots should be captured for applicable UI automation tests.
+
+At minimum, capture screenshots when:
+
+* A test fails
+* A significant validation step fails
+* A browser/application state is important for evidence
+
+If the framework supports successful-step screenshots and the project requires them, they may also be captured.
+
+Screenshots must be stored under the corresponding test case directory.
+
+Example:
+
+```text
+reports/
+├── TC001/
+│   ├── report.html
+│   └── screenshot.png
+```
+
+For multiple screenshots:
+
+```text
+reports/
+└── TC001/
+    ├── report.html
+    ├── 01-login-page.png
+    ├── 02-login-submitted.png
+    └── 03-dashboard.png
+```
+
+---
+
+# 20. Execution Time
+
+Execution time must be captured.
+
+The global report should show:
+
+```text
+Start Time:
+End Time:
+Total Duration:
+```
+
+Example:
+
+```text
+Start Time:    2026-08-19 10:15:20
+End Time:      2026-08-19 10:16:42
+Total Duration: 1m 22s
+```
+
+Individual test case reports should also show duration.
+
+Example:
+
+```text
+Test Case: TC001
+Status: PASS
+Duration: 4.82 seconds
+```
+
+---
+
+# 21. Failure Reporting
+
+A failure must contain a useful reason.
+
+Do not report only:
+
+```text
+FAILED
+```
+
+Instead include:
+
+```text
+Test Case: TC005
+Status: FAILED
+Duration: 8.21 seconds
+
+Failure Reason:
+Expected dashboard title "Products" but actual title was "Login".
+
+Screenshot:
+reports/TC005/screenshot.png
+```
+
+Where available, include:
+
+* Assertion message
+* Exception
+* Failed step
+* Expected result
+* Actual result
+* Screenshot
+* Stack trace or relevant log information
+
+---
+
+# 22. Global Report Example
+
+The global report should provide a summary similar to:
+
+```text
+PLAT-2 Automation Execution Report
+
+Application:
+https://www.example.com
+
+Framework:
+Selenium + Java + TestNG
+
+Execution:
+2026-08-19
+
+Start:
+10:15:20
+
+End:
+10:16:42
+
+Duration:
+1m 22s
+
+Total:
+17
+
+Passed:
+15
+
+Failed:
+1
+
+Skipped:
+1
+
+Pass Rate:
+88.24%
+```
+
+Then provide a table:
+
+```text
+Test Case | Status  | Duration | Failure Reason
+------------------------------------------------
+TC001     | PASS    | 4.82 sec | -
+TC002     | PASS    | 3.91 sec | -
+TC003     | FAILED  | 8.21 sec | Expected X but found Y
+TC004     | SKIPPED | -        | Dependency skipped
+```
+
+Each test case should link to its detailed report.
+
+---
+
+# 23. Recommended Report Structure
+
+Use:
+
+```text
+reports/
+│
+├── global/
+│   ├── execution-report.html
+│   └── execution-summary.json
+│
+├── TC001/
+│   ├── report.html
+│   ├── screenshot.png
+│   └── execution.log
+│
+├── TC002/
+│   ├── report.html
+│   ├── screenshot.png
+│   └── execution.log
+│
+└── TC003/
+    ├── report.html
+    ├── screenshot.png
+    └── execution.log
+```
+
+The exact generated files may vary by framework.
+
+The important requirement is:
+
+* One global report
+* One folder per test case
+* Test case ID as folder name
+* Screenshots stored with the test case
+* Execution time recorded
+* Failure reason recorded
+
+---
+
+# 24. Git Ignore
+
+Generated reports, screenshots, logs, dependencies, and environment files should normally not be committed unless the project specifically requires them.
+
+Example `.gitignore`:
+
+```gitignore
+node_modules/
+.env
+.env.*
+!.env.example
+
+playwright-report/
+test-results/
+
+reports/*
+!reports/.gitkeep
+
+target/
+*.log
+
+.DS_Store
+```
+
+For Java/Maven projects, `target/` should normally be ignored.
+
+---
+
+# 25. Environment Example
+
+Provide a safe example file:
+
+```text
+.env.example
+```
+
+Example:
+
+```text
+BASE_URL=https://www.example.com
+HEADLESS=true
+BROWSER=chrome
+```
+
+Never put real passwords, tokens, or credentials in `.env.example`.
+
+---
+
+# 26. Using This QA Agent in Another Project
+
+The QA execution agent can be reused in another automation project.
+
+The person does **not** need to copy the entire existing automation project.
+
+They need to copy the agent instruction file:
+
+```text
+.github/
+└── agents/
+    └── qa-test-execution.agent.md
+```
+
+Then place it under the corresponding `.github/agents/` directory of their project.
+
+The actual automation framework remains in their own project.
+
+---
+
+# 27. Files Needed When Reusing the Agent
+
+## Common file
+
+Copy:
+
+```text
+.github/agents/qa-test-execution.agent.md
+```
+
+This contains the common QA execution behavior.
+
+## Selenium project
+
+The target project should already contain its Selenium implementation, for example:
+
+```text
+pom.xml
+src/
+  main/
+  test/
+```
+
+The agent does not replace the Selenium test framework.
+
+## Playwright project
+
+The target project should already contain:
+
+```text
+package.json
+playwright.config.ts
+tests/
+```
+
+or the equivalent JavaScript configuration.
+
+The agent does not replace the Playwright test framework.
+
+---
+
+# 28. What Does NOT Need to Be Copied
+
+When reusing the agent, do not copy:
+
+```text
+target/
+node_modules/
+reports/
+test-results/
+playwright-report/
+screenshots/
+```
+
+Do not copy another project's:
+
+```text
+.env
+```
+
+because environment values are project-specific.
+
+Instead create the target project's own `.env`.
+
+---
+
+# 29. Example Reuse Structure
+
+A Selenium project could look like:
+
+```text
+my-selenium-project/
+│
+├── .github/
+│   └── agents/
+│       └── qa-test-execution.agent.md
+│
+├── pom.xml
+├── .env
+├── .env.example
+│
+├── src/
+│   ├── main/
+│   └── test/
+│
+└── reports/
+```
+
+A Playwright project could look like:
+
+```text
+my-playwright-project/
+│
+├── .github/
+│   └── agents/
+│       └── qa-test-execution.agent.md
+│
+├── package.json
+├── playwright.config.ts
+├── .env
+├── .env.example
+│
+├── tests/
+│
+└── reports/
+```
+
+The same common agent can be used in both projects.
+
+---
+
+# 30. Running Selenium Manually
+
+From the directory containing `pom.xml`:
 
 ```powershell
-git config --global credential.helper manager
+mvn clean test
+```
+
+If the application URL is supplied through PowerShell:
+
+```powershell
+$env:BASE_URL="https://www.example.com"
+mvn clean test
+```
+
+Verify:
+
+```powershell
+$env:BASE_URL
+```
+
+---
+
+# 31. Running Playwright Manually
+
+From the directory containing `package.json`:
+
+```powershell
+npm install
+npx playwright install
+npx playwright test
+```
+
+For headed execution:
+
+```powershell
+npx playwright test --headed
+```
+
+For a specific test:
+
+```powershell
+npx playwright test tests/example.spec.ts
+```
+
+---
+
+# 32. Running Through the QA Agent
+
+Once the project and agent are configured, the user should be able to use a short request such as:
+
+```text
+Run PLAT-2 tests
+```
+
+The agent should then:
+
+1. Locate the project.
+2. Identify Selenium, Playwright, or another supported framework.
+3. Locate the appropriate configuration.
+4. Load the environment configuration.
+5. Determine headed/headless mode.
+6. Clean previous execution artifacts when appropriate.
+7. Execute the tests.
+8. Capture screenshots.
+9. Record execution time.
+10. Generate the global report.
+11. Generate individual test-case reports.
+12. Summarize pass/fail/skip results.
+13. Provide the report location.
+
+The user should not have to provide the Maven command, Playwright command, project path, report requirements, or screenshot requirements every time.
+
+---
+
+# 33. Troubleshooting — Maven
+
+If Maven reports:
+
+```text
+The goal you specified requires a project to execute but there is no POM in this directory
+```
+
+you are running Maven from the wrong directory.
+
+Locate the directory containing:
+
+```text
+pom.xml
 ```
 
 Then:
 
 ```powershell
-git push -u origin main
+cd <directory-containing-pom.xml>
+mvn clean test
 ```
 
-## 36. Git Workflow
+---
 
-```powershell
-git status
-git add .
-git commit -m "Update QA automation framework"
-git push
-```
+# 34. Troubleshooting — BASE_URL
 
-Never commit `.env`.
-
-## 37. Daily Workflow
-
-```powershell
-cd C:gptAIAgent
-npm install
-npm run build
-npm run diagnose:mcp
-```
-
-Generate manual tests:
-
-```powershell
-npm run qa:testcases -- PLAT-2
-```
-
-Review and approve.
-
-Select technology in:
+If you see:
 
 ```text
-config/technologies.yaml
+Missing required environment variable: BASE_URL
 ```
 
-Generate automation:
+set the environment variable:
 
 ```powershell
-npm run qa:automation -- PLAT-2
+$env:BASE_URL="https://www.example.com"
 ```
 
-Execute:
+Verify:
 
 ```powershell
-npm run qa:test -- PLAT-2
+$env:BASE_URL
 ```
 
-Analyze:
+Then execute the tests again.
 
-```powershell
-npm run qa:analyze -- PLAT-2
+---
+
+# 35. Troubleshooting — .env
+
+If you see:
+
+```text
+Failed to load .env
 ```
 
-Review:
+check:
+
+1. `.env` exists in the expected location.
+2. The environment variable names are correct.
+3. The application is not expecting a different `.env` path.
+4. The required variables are available as system/environment variables.
+
+If the application intentionally supports environment variables as a fallback, the `.env` warning itself may not be fatal.
+
+The important error is whether required configuration such as `BASE_URL` is available.
+
+---
+
+# 36. Troubleshooting — Browser Does Not Appear
+
+If Selenium or Playwright runs without showing the browser, check:
+
+```text
+HEADLESS=true
+```
+
+To see the browser:
+
+```text
+HEADLESS=false
+```
+
+The test framework must actually read this configuration.
+
+Changing `.env` alone will not help if the framework does not use the `HEADLESS` value.
+
+---
+
+# 37. Troubleshooting — No Screenshots
+
+Check:
+
+1. Screenshot logic exists in the framework.
+2. The screenshot directory exists or can be created.
+3. The test framework has permission to write files.
+4. The execution agent is instructed to preserve generated screenshots.
+5. The framework configuration is not deleting screenshots after execution.
+
+For failed tests, screenshot capture should normally happen before the browser is closed.
+
+---
+
+# 38. Troubleshooting — No Global Report
+
+The framework's default report is not necessarily the same as the required QA execution report.
+
+The QA execution process should produce:
 
 ```text
 reports/
+└── global/
+    └── execution-report.html
 ```
 
-Commit:
+in addition to framework-native reports where applicable.
 
-```powershell
-git add .
-git commit -m "Update QA framework"
-git push
-```
-
-## 38. End-to-End Checklist
+Framework-native reports may include:
 
 ```text
-[ ] VS Code installed
-[ ] Git installed
-[ ] Node.js installed
-[ ] Required VS Code extensions installed
-[ ] Java installed if Selenium + Java is used
-[ ] Maven installed if required
-[ ] Browser installed
-[ ] Project opened
-[ ] npm install/npm ci completed
-[ ] .env configured
-[ ] .env ignored
-[ ] MCP configured
-[ ] MCP running
-[ ] npm run build passes
-[ ] Jira retrieval works
-[ ] Confluence retrieval works
-[ ] Manual test cases generated
-[ ] Excel file opens
-[ ] Human approval completed
-[ ] technologies.yaml configured
-[ ] Automation generated
-[ ] Automation files physically verified
-[ ] Tests executed
-[ ] Reports reviewed
-[ ] Git status reviewed
-[ ] Secrets excluded
-[ ] GitHub push completed
+target/surefire-reports/
 ```
 
-## 39. Architecture Summary
+for Maven/TestNG or:
 
 ```text
-Jira + Confluence
-        ↓
-Manual Test Generator
-        ↓
-Normalized Test Dataset
-        ↓
-MD / CSV / XLSX / qTest
-        ↓
-Human Approval
-        ↓
-Automation Generator
-        ↓
-config/technologies.yaml
-        ↓
-Playwright + TypeScript
-        OR
-Selenium + Java
-        OR
-another configured technology
-        ↓
-POM
-├── Pages
-├── Objects
-├── Actions
-├── Test Data
-├── Fixtures
-├── Utilities
-└── Tests
-        ↓
-Execution
-        ↓
-Reports
+playwright-report/
 ```
 
-The goal is one approved requirement/test dataset that can drive multiple automation technologies without rewriting the QA process.
+for Playwright.
+
+These are useful but should not replace the required global QA execution report if the project requires one.
+
+---
+
+# 39. Final Execution Principle
+
+The automation framework is responsible for executing tests.
+
+The QA execution agent is responsible for orchestrating the execution and producing a consistent result.
+
+Therefore:
+
+```text
+User
+  |
+  | "Run PLAT-2 tests"
+  v
+QA Execution Agent
+  |
+  +--> Identify framework
+  |
+  +--> Locate project
+  |
+  +--> Read configuration
+  |
+  +--> Clean previous execution
+  |
+  +--> Execute tests
+  |
+  +--> Capture screenshots
+  |
+  +--> Measure execution time
+  |
+  +--> Generate test-case reports
+  |
+  +--> Generate global report
+  |
+  +--> Summarize results
+  v
+User
+```
+
+This keeps the user interaction simple while allowing the same QA execution process to be reused across Selenium, Playwright, and other supported automation stacks.

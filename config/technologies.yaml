@@ -10,7 +10,7 @@ automation:
     - Page Object Model
     - Fixtures
     - Reusable utilities
-    - Playwright HTML reporting
+    - TestNG and Maven Surefire reporting
   future_options:
     # Technologies to consider later
     - Selenium
@@ -20,3 +20,4 @@ automation:
     - Python
     - UFT
     - Katalon
+    
