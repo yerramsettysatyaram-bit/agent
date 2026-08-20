@@ -1,23 +1,283 @@
 automation:
-  # Current automation technology
+  # Automation technologies and their implementation status.
+  # QA agents MUST read this section before generating
+  # or executing automation tests.
+
   active:
-    #- Playwright
-    #- TypeScript
-      - Selenium
-      - Java
+
+    web:
+      enabled: false
+      technologies:
+        - technology: Selenium
+          language: Java
+          status: completed
+
+        - technology: Playwright
+          language: TypeScript
+          status: completed
+
+    windows_desktop:
+      enabled: true
+      technologies:
+        - technology: Appium
+          driver: WinAppDriver
+          language: Java
+          status: in_progress
+
   architecture:
-   # Architecture used by the automation
     - Page Object Model
     - Fixtures
     - Reusable utilities
-    - TestNG and Maven Surefire reporting
+    - TestNG
+    - Maven
+    - Maven Surefire reporting
+    - Technology-driven execution
+    - Application-type detection
+    - Driver factory
+    - Page/component abstraction
+    - Screenshot capture on failure
+    - Screenshot capture on test completion
+    - Per-test-case reporting
+    - Global execution reporting
+    - Execution time tracking
+    - Failure reason tracking
+
+  applications:
+
+    # ---------------------------------------------------------
+    # WEB APPLICATIONS
+    # ---------------------------------------------------------
+    web:
+
+      selenium_java:
+        application_type: Web
+        automation:
+          - Selenium
+        language:
+          - Java
+        status: completed
+        test_framework:
+          - TestNG
+        build_tool:
+          - Maven
+
+      playwright_typescript:
+        application_type: Web
+        automation:
+          - Playwright
+        language:
+          - TypeScript
+        status: completed
+
+    # ---------------------------------------------------------
+    # WINDOWS NATIVE DESKTOP APPLICATIONS
+    # ---------------------------------------------------------
+    windows_desktop:
+      application_type: Native Desktop
+      platform:
+        - Windows
+
+      automation:
+        - Appium
+
+      driver:
+        type: Windows Application Driver
+        implementation: WinAppDriver
+        protocol: WebDriver
+
+      language:
+        - Java
+
+      status: in_progress
+
+      test_framework:
+        - TestNG
+
+      build_tool:
+        - Maven
+
+      execution:
+        mode:
+          - headed
+
+  # ---------------------------------------------------------
+  # REPORTING
+  # ---------------------------------------------------------
+  reporting:
+    enabled: true
+
+    global_report:
+      enabled: true
+      file_name: execution-report.html
+
+    test_case_reports:
+      enabled: true
+      directory: reports/test-cases
+      naming: test-case-id
+
+    screenshots:
+      enabled: true
+      directory: reports/screenshots
+      naming: test-case-id
+
+      events:
+        - failure
+        - completion
+
+    execution_summary:
+      enabled: true
+      file_name: execution-summary.json
+
+    metrics:
+      - Total Tests
+      - Passed
+      - Failed
+      - Skipped
+      - Execution Time
+      - Failure Reason
+
+  # ---------------------------------------------------------
+  # EXECUTION RULES
+  # ---------------------------------------------------------
+  execution:
+    technology_selection: automatic
+
+    rules:
+      - Read technologies.yaml before generating automation code.
+      - Determine the application type before selecting the automation technology.
+      - Check whether the application type is enabled under active.
+      - Do not execute an automation technology when its application type is disabled.
+      - Select only technologies listed under active.
+      - Select only technologies with status completed or in_progress.
+      - Use Selenium with Java for web applications when web automation is enabled and Selenium is configured.
+      - Use Playwright with TypeScript for web applications when web automation is enabled and Playwright is configured.
+      - Use Appium with WinAppDriver for Windows native desktop applications when Windows desktop automation is enabled and Appium is configured.
+      - Do not use Selenium for native Windows desktop applications.
+      - Do not use Playwright for native Windows desktop applications.
+      - Do not use Appium for web applications unless explicitly configured.
+      - Use the configured language for the selected technology.
+      - Use the configured test framework and build tool.
+      - Initialize drivers through DriverFactory.
+      - Use Page Object Model.
+      - Use reusable utilities.
+      - Use fixtures for setup and teardown.
+      - Capture screenshots according to reporting configuration.
+      - Generate an individual report for every test case.
+      - Generate one global execution report for the complete test run.
+      - Record execution time for every test case.
+      - Record the reason for every failure.
+      - Never report a test as passed unless the test actually executed successfully.
+      - Never silently substitute an unconfigured automation technology.
+
+  # ---------------------------------------------------------
+  # TEST CASE NAMING
+  # ---------------------------------------------------------
+  test_cases:
+    naming:
+      use_test_case_id: true
+      required: true
+
+    examples:
+      web:
+        - WEB-001
+        - WEB-002
+
+      windows_desktop:
+        - WIN-CALC-001
+        - WIN-CALC-002
+        - WIN-CALC-003
+        - WIN-CALC-004
+        - WIN-CALC-005
+
+  # ---------------------------------------------------------
+  # WINDOWS CALCULATOR EXAMPLE
+  # ---------------------------------------------------------
+  examples:
+
+    calculator:
+      application_type: Native Desktop
+      platform: Windows
+
+      automation:
+        technology: Appium
+        driver: WinAppDriver
+
+      language: Java
+      test_framework: TestNG
+      build_tool: Maven
+
+      status: in_progress
+
+      test_cases:
+        - id: WIN-CALC-001
+          name: Addition
+
+        - id: WIN-CALC-002
+          name: Subtraction
+
+        - id: WIN-CALC-003
+          name: Multiplication
+
+        - id: WIN-CALC-004
+          name: Division
+
+        - id: WIN-CALC-005
+          name: Clear
+
+  # ---------------------------------------------------------
+  # QA AGENT DECISION FLOW
+  # ---------------------------------------------------------
+  agent_decision_flow:
+
+    steps:
+      - Identify application type.
+      - Identify target platform.
+      - Read active automation technologies.
+      - Check whether the application type is enabled.
+      - Check technology status.
+      - Select a technology with status completed or in_progress.
+      - Match application type to configured technology.
+      - Select configured language.
+      - Select configured test framework.
+      - Select configured build tool.
+      - Select driver through DriverFactory.
+      - Generate Page Object Model components.
+      - Generate fixtures and reusable utilities.
+      - Generate tests using supplied test case IDs.
+      - Execute generated tests.
+      - Capture configured screenshots.
+      - Generate per-test-case results.
+      - Generate global execution report.
+      - Generate execution summary.
+
+  # ---------------------------------------------------------
+  # FUTURE OPTIONS
+  # ---------------------------------------------------------
   future_options:
-    # Technologies to consider later
-    - Selenium
-    - WebdriverIO
-    - Cypress
-    - Java
-    - Python
-    - UFT
-    - Katalon
-    
+
+    web:
+      - technology: WebdriverIO
+        language: TypeScript
+        status: planned
+
+      - technology: Cypress
+        language: TypeScript
+        status: planned
+
+    mobile:
+      - technology: Appium
+        status: planned
+
+    desktop:
+      - technology: FlaUI
+        language: C#
+        status: planned
+
+      - technology: UFT
+        status: planned
+
+      - technology: Katalon
+        status: planned
+
+    languages:
+      - Python

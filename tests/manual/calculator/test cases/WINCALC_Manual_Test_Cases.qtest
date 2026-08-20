@@ -1,0 +1,999 @@
+{
+  "format": "qtest-import-friendly",
+  "version": "1.0",
+  "testCases": [
+    {
+      "name": "TC-WINCALC-001 - Add two positive whole numbers",
+      "externalId": "TC-WINCALC-001",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-001",
+      "objective": "Verify the calculator returns the correct sum.",
+      "testType": "Functional",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "12 + 7",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 12.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 7.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 19."
+        }
+      ],
+      "postconditions": "The result remains available for the next operation.",
+      "requirementTraceability": "Basic addition"
+    },
+    {
+      "name": "TC-WINCALC-002 - Add negative numbers",
+      "externalId": "TC-WINCALC-002",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-002",
+      "objective": "Verify addition handles negative operands.",
+      "testType": "Functional",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "-8 + -3",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter -8 using the sign toggle.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter -3.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows -11."
+        }
+      ],
+      "postconditions": "The calculator is ready for another calculation.",
+      "requirementTraceability": "Signed-number addition"
+    },
+    {
+      "name": "TC-WINCALC-003 - Add decimal values",
+      "externalId": "TC-WINCALC-003",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-003",
+      "objective": "Verify decimal precision for addition.",
+      "testType": "Functional",
+      "testDesignTechnique": "Boundary Value Analysis",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "1.25 + 2.50",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 1.25.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 2.50.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 3.75."
+        }
+      ],
+      "postconditions": "The result can be reused in a subsequent calculation.",
+      "requirementTraceability": "Decimal addition"
+    },
+    {
+      "name": "TC-WINCALC-004 - Subtract a smaller number from a larger number",
+      "externalId": "TC-WINCALC-004",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-004",
+      "objective": "Verify the calculator returns the correct positive difference.",
+      "testType": "Functional",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "20 - 6",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 20.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select subtraction.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 6.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 14."
+        }
+      ],
+      "postconditions": "The result remains visible.",
+      "requirementTraceability": "Basic subtraction"
+    },
+    {
+      "name": "TC-WINCALC-005 - Subtract a larger number from a smaller number",
+      "externalId": "TC-WINCALC-005",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-005",
+      "objective": "Verify subtraction returns a negative result.",
+      "testType": "Functional",
+      "testDesignTechnique": "Boundary Value Analysis",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "6 - 20",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 6.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select subtraction.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 20.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows -14."
+        }
+      ],
+      "postconditions": "The negative result remains visible.",
+      "requirementTraceability": "Negative subtraction result"
+    },
+    {
+      "name": "TC-WINCALC-006 - Multiply two positive numbers",
+      "externalId": "TC-WINCALC-006",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-006",
+      "objective": "Verify the calculator returns the correct product.",
+      "testType": "Functional",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "9 x 8",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 9.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select multiplication.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 8.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 72."
+        }
+      ],
+      "postconditions": "The result remains available.",
+      "requirementTraceability": "Basic multiplication"
+    },
+    {
+      "name": "TC-WINCALC-007 - Multiply by zero",
+      "externalId": "TC-WINCALC-007",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-007",
+      "objective": "Verify any number multiplied by zero returns zero.",
+      "testType": "Functional",
+      "testDesignTechnique": "Boundary Value Analysis",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "125 x 0",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 125.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select multiplication.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 0.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 0."
+        }
+      ],
+      "postconditions": "The calculator remains responsive.",
+      "requirementTraceability": "Zero multiplication"
+    },
+    {
+      "name": "TC-WINCALC-008 - Divide an even number",
+      "externalId": "TC-WINCALC-008",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-008",
+      "objective": "Verify the calculator returns the correct quotient.",
+      "testType": "Functional",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "24 / 6",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 24.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select division.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 6.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 4."
+        }
+      ],
+      "postconditions": "The result remains visible.",
+      "requirementTraceability": "Basic division"
+    },
+    {
+      "name": "TC-WINCALC-009 - Divide with a decimal result",
+      "externalId": "TC-WINCALC-009",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-009",
+      "objective": "Verify division displays a fractional quotient accurately.",
+      "testType": "Functional",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "7 / 2",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 7.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select division.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 2.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 3.5."
+        }
+      ],
+      "postconditions": "The decimal result remains available.",
+      "requirementTraceability": "Fractional division"
+    },
+    {
+      "name": "TC-WINCALC-010 - Divide by zero",
+      "externalId": "TC-WINCALC-010",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-010",
+      "objective": "Verify division by zero is handled without crashing.",
+      "testType": "Negative",
+      "testDesignTechnique": "Boundary Value Analysis",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "10 / 0",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 10.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select division.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 0.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The calculator shows its documented divide-by-zero error or error state and remains usable."
+        }
+      ],
+      "postconditions": "The error can be cleared and no application crash occurs.",
+      "requirementTraceability": "Divide-by-zero validation"
+    },
+    {
+      "name": "TC-WINCALC-011 - Use a leading decimal point",
+      "externalId": "TC-WINCALC-011",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-011",
+      "objective": "Verify a decimal can be entered without a leading zero.",
+      "testType": "Functional",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "Medium",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": ".5 + .25",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter .5.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter .25.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 0.75 or the equivalent normalized decimal representation."
+        }
+      ],
+      "postconditions": "The result can be used in another calculation.",
+      "requirementTraceability": "Decimal input"
+    },
+    {
+      "name": "TC-WINCALC-012 - Toggle the sign of an operand",
+      "externalId": "TC-WINCALC-012",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-012",
+      "objective": "Verify the sign toggle changes a positive operand to negative.",
+      "testType": "Functional",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "Medium",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "5, sign toggle, + 2",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 5.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select the sign toggle.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Enter 2.",
+          "expectedResult": ""
+        },
+        {
+          "order": 5,
+          "description": "Select equals.",
+          "expectedResult": "The display shows -3."
+        }
+      ],
+      "postconditions": "The calculator remains ready for input.",
+      "requirementTraceability": "Sign toggle"
+    },
+    {
+      "name": "TC-WINCALC-013 - Clear the current entry",
+      "externalId": "TC-WINCALC-013",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-013",
+      "objective": "Verify clear-entry removes the active operand without closing the calculator.",
+      "testType": "Functional",
+      "testDesignTechnique": "State Transition Testing",
+      "priority": "Medium",
+      "preconditions": "Calculator is open in Standard mode with a calculation in progress.",
+      "testData": "18 + 9, clear entry",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 18.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 9.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select clear entry.",
+          "expectedResult": "The current entry is cleared and the calculator remains in the active calculation state."
+        }
+      ],
+      "postconditions": "A replacement operand can be entered.",
+      "requirementTraceability": "Clear-entry behavior"
+    },
+    {
+      "name": "TC-WINCALC-014 - Clear the complete calculation",
+      "externalId": "TC-WINCALC-014",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-014",
+      "objective": "Verify all calculation state is reset.",
+      "testType": "Functional",
+      "testDesignTechnique": "State Transition Testing",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode with a result displayed.",
+      "testData": "12 + 4 =, clear all",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Calculate 12 + 4.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select clear all.",
+          "expectedResult": "The display returns to the calculator's initial cleared state."
+        }
+      ],
+      "postconditions": "A new calculation starts without residual operands or operators.",
+      "requirementTraceability": "Clear-all behavior"
+    },
+    {
+      "name": "TC-WINCALC-015 - Calculate a chained expression",
+      "externalId": "TC-WINCALC-015",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-015",
+      "objective": "Verify sequential operations produce the expected result.",
+      "testType": "Functional",
+      "testDesignTechnique": "Decision Table Testing",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "10 + 5 - 3",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 10.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition and enter 5.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select subtraction and enter 3.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 12 according to the calculator's sequential-operation behavior."
+        }
+      ],
+      "postconditions": "The final result remains visible.",
+      "requirementTraceability": "Chained operations"
+    },
+    {
+      "name": "TC-WINCALC-016 - Repeat the last operation",
+      "externalId": "TC-WINCALC-016",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-016",
+      "objective": "Verify repeated equals applies the last operation according to the calculator specification.",
+      "testType": "Functional",
+      "testDesignTechnique": "State Transition Testing",
+      "priority": "Medium",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "5 + 2 = =",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 5.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 2.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals twice.",
+          "expectedResult": "The calculator applies its documented repeated-operation behavior and remains responsive."
+        }
+      ],
+      "postconditions": "The displayed result can be cleared or reused.",
+      "requirementTraceability": "Repeated equals"
+    },
+    {
+      "name": "TC-WINCALC-017 - Enter a large numeric value",
+      "externalId": "TC-WINCALC-017",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-017",
+      "objective": "Verify large supported values do not corrupt the display or calculation.",
+      "testType": "Boundary",
+      "testDesignTechnique": "Boundary Value Analysis",
+      "priority": "Medium",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "999999999999 + 1",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter the largest supported value within the display range.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 1.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The calculator shows the correct result or its documented overflow representation without crashing."
+        }
+      ],
+      "postconditions": "The calculator remains usable after the calculation.",
+      "requirementTraceability": "Numeric range handling"
+    },
+    {
+      "name": "TC-WINCALC-018 - Use keyboard input for a basic calculation",
+      "externalId": "TC-WINCALC-018",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-018",
+      "objective": "Verify supported keyboard operators produce the same result as button input.",
+      "testType": "Compatibility",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "Medium",
+      "preconditions": "Calculator is open, focused, and in Standard mode.",
+      "testData": "8 * 7 entered from the keyboard",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Type 8, *, 7, and Enter using the keyboard.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Observe the result.",
+          "expectedResult": "The display shows 56 and the result matches equivalent button input."
+        }
+      ],
+      "postconditions": "The calculator remains focused and responsive.",
+      "requirementTraceability": "Keyboard calculation input"
+    },
+    {
+      "name": "TC-WINCALC-019 - Combine addition and multiplication sequentially",
+      "externalId": "TC-WINCALC-019",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-019",
+      "objective": "Verify a chained expression combining two operator types.",
+      "testType": "Combinational",
+      "testDesignTechnique": "Decision Table Testing",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "2 + 3 x 4",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 2.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition and enter 3.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select multiplication and enter 4.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 20 according to sequential-operation behavior."
+        }
+      ],
+      "postconditions": "The final result remains available.",
+      "requirementTraceability": "Mixed-operator chaining"
+    },
+    {
+      "name": "TC-WINCALC-020 - Combine subtraction and division",
+      "externalId": "TC-WINCALC-020",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-020",
+      "objective": "Verify a chained expression combining subtraction and division.",
+      "testType": "Combinational",
+      "testDesignTechnique": "Decision Table Testing",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "30 - 6 / 3",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 30.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select subtraction and enter 6.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select division and enter 3.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 8 according to sequential-operation behavior."
+        }
+      ],
+      "postconditions": "The result can be used in a new calculation.",
+      "requirementTraceability": "Mixed-operator chaining"
+    },
+    {
+      "name": "TC-WINCALC-021 - Combine positive and negative operands across operations",
+      "externalId": "TC-WINCALC-021",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-021",
+      "objective": "Verify sign changes are preserved through multiple operations.",
+      "testType": "Combinational",
+      "testDesignTechnique": "Cause-Effect Graphing",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "-5 + 12 - 4",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter -5.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition and enter 12.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select subtraction and enter 4.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 3."
+        }
+      ],
+      "postconditions": "The calculator remains responsive.",
+      "requirementTraceability": "Signed mixed operations"
+    },
+    {
+      "name": "TC-WINCALC-022 - Combine decimal addition and multiplication",
+      "externalId": "TC-WINCALC-022",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-022",
+      "objective": "Verify decimal values remain accurate across chained operators.",
+      "testType": "Combinational",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "1.5 + 2.5 x 2",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 1.5.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select addition and enter 2.5.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select multiplication and enter 2.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 8 according to sequential-operation behavior."
+        }
+      ],
+      "postconditions": "The result remains available for reuse.",
+      "requirementTraceability": "Decimal mixed operations"
+    },
+    {
+      "name": "TC-WINCALC-023 - Combine multiplication by zero with a following addition",
+      "externalId": "TC-WINCALC-023",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-023",
+      "objective": "Verify an intermediate zero result is carried into the next operation.",
+      "testType": "Combinational",
+      "testDesignTechnique": "State Transition Testing",
+      "priority": "Medium",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "9 x 0 + 6",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 9.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select multiplication and enter 0.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select addition and enter 6.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 6."
+        }
+      ],
+      "postconditions": "The result remains visible.",
+      "requirementTraceability": "Zero in chained operations"
+    },
+    {
+      "name": "TC-WINCALC-024 - Recover from divide-by-zero before continuing",
+      "externalId": "TC-WINCALC-024",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-024",
+      "objective": "Verify the calculator can clear a divide-by-zero error and perform a new operation.",
+      "testType": "Combinational",
+      "testDesignTechnique": "State Transition Testing",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "10 / 0, clear all, 4 + 5",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Calculate 10 divided by 0.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select clear all.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Calculate 4 + 5.",
+          "expectedResult": "After the error is cleared, the new calculation displays 9."
+        }
+      ],
+      "postconditions": "No error state or stale operands remain.",
+      "requirementTraceability": "Error recovery"
+    },
+    {
+      "name": "TC-WINCALC-025 - Correct an operand before a chained calculation",
+      "externalId": "TC-WINCALC-025",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-025",
+      "objective": "Verify clear-entry changes only the current operand before continuing.",
+      "testType": "Combinational",
+      "testDesignTechnique": "State Transition Testing",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "8 + 99, clear entry, 2 x 3",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 8 and select addition.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Enter 99.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select clear entry and enter 2.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select multiplication and enter 3.",
+          "expectedResult": ""
+        },
+        {
+          "order": 5,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 30, proving the replacement operand was used."
+        }
+      ],
+      "postconditions": "The final result remains available.",
+      "requirementTraceability": "Clear-entry in chained calculation"
+    },
+    {
+      "name": "TC-WINCALC-026 - Reuse a result as the first operand of another operation",
+      "externalId": "TC-WINCALC-026",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-026",
+      "objective": "Verify a completed result can start a new chained calculation.",
+      "testType": "Combinational",
+      "testDesignTechnique": "State Transition Testing",
+      "priority": "Medium",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "6 + 4 = x 3",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Calculate 6 + 4.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select multiplication.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 3.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 30."
+        }
+      ],
+      "postconditions": "The final result remains visible.",
+      "requirementTraceability": "Result reuse"
+    },
+    {
+      "name": "TC-WINCALC-027 - Combine decimal division and subtraction",
+      "externalId": "TC-WINCALC-027",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-027",
+      "objective": "Verify a fractional intermediate result can be used in a subsequent operation.",
+      "testType": "Combinational",
+      "testDesignTechnique": "Equivalence Partitioning",
+      "priority": "High",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "9 / 2 - 0.5",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 9.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select division and enter 2.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Select subtraction and enter 0.5.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals.",
+          "expectedResult": "The display shows 4 according to sequential-operation behavior."
+        }
+      ],
+      "postconditions": "The result remains available.",
+      "requirementTraceability": "Fractional mixed operations"
+    },
+    {
+      "name": "TC-WINCALC-028 - Repeat a mixed operation after a completed calculation",
+      "externalId": "TC-WINCALC-028",
+      "jiraId": "WINCALC",
+      "acceptanceCriterionId": "AC-028",
+      "objective": "Verify repeated equals remains consistent after a chained expression.",
+      "testType": "Combinational",
+      "testDesignTechnique": "State Transition Testing",
+      "priority": "Medium",
+      "preconditions": "Calculator is open in Standard mode.",
+      "testData": "3 x 4 = =",
+      "steps": [
+        {
+          "order": 1,
+          "description": "Enter 3.",
+          "expectedResult": ""
+        },
+        {
+          "order": 2,
+          "description": "Select multiplication.",
+          "expectedResult": ""
+        },
+        {
+          "order": 3,
+          "description": "Enter 4.",
+          "expectedResult": ""
+        },
+        {
+          "order": 4,
+          "description": "Select equals twice.",
+          "expectedResult": "The first result is 12 and the second equals applies the documented repeat behavior, such as 48."
+        }
+      ],
+      "postconditions": "The calculator remains responsive and can be cleared.",
+      "requirementTraceability": "Repeated mixed operation"
+    }
+  ]
+}

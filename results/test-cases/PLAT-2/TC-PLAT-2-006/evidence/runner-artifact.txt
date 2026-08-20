@@ -1,0 +1,3 @@
+﻿Failure artifact: test-results/playwright-tests-PLAT-2-PL-1c78a-s-login-with-empty-password-chromium
+Trace: test-results/playwright-tests-PLAT-2-PL-1c78a-s-login-with-empty-password-chromium/trace.zip
+Screenshot: results\test-cases\PLAT-2\TC-PLAT-2-006\screenshots\failure.png

@@ -1,0 +1,110 @@
+"Test Case ID","Jira ID","Acceptance Criterion ID","Scenario","Objective","Test Type","Test Design Technique","Priority","Preconditions","Test Data","Steps","Expected Result","Postconditions","Requirement Traceability"
+"TC-WINCALC-001","WINCALC","AC-001","Add two positive whole numbers","Verify the calculator returns the correct sum.","Functional","Equivalence Partitioning","High","Calculator is open in Standard mode.","12 + 7","1. Enter 12.
+2. Select addition.
+3. Enter 7.
+4. Select equals.","The display shows 19.","The result remains available for the next operation.","Basic addition"
+"TC-WINCALC-002","WINCALC","AC-002","Add negative numbers","Verify addition handles negative operands.","Functional","Equivalence Partitioning","High","Calculator is open in Standard mode.","-8 + -3","1. Enter -8 using the sign toggle.
+2. Select addition.
+3. Enter -3.
+4. Select equals.","The display shows -11.","The calculator is ready for another calculation.","Signed-number addition"
+"TC-WINCALC-003","WINCALC","AC-003","Add decimal values","Verify decimal precision for addition.","Functional","Boundary Value Analysis","High","Calculator is open in Standard mode.","1.25 + 2.50","1. Enter 1.25.
+2. Select addition.
+3. Enter 2.50.
+4. Select equals.","The display shows 3.75.","The result can be reused in a subsequent calculation.","Decimal addition"
+"TC-WINCALC-004","WINCALC","AC-004","Subtract a smaller number from a larger number","Verify the calculator returns the correct positive difference.","Functional","Equivalence Partitioning","High","Calculator is open in Standard mode.","20 - 6","1. Enter 20.
+2. Select subtraction.
+3. Enter 6.
+4. Select equals.","The display shows 14.","The result remains visible.","Basic subtraction"
+"TC-WINCALC-005","WINCALC","AC-005","Subtract a larger number from a smaller number","Verify subtraction returns a negative result.","Functional","Boundary Value Analysis","High","Calculator is open in Standard mode.","6 - 20","1. Enter 6.
+2. Select subtraction.
+3. Enter 20.
+4. Select equals.","The display shows -14.","The negative result remains visible.","Negative subtraction result"
+"TC-WINCALC-006","WINCALC","AC-006","Multiply two positive numbers","Verify the calculator returns the correct product.","Functional","Equivalence Partitioning","High","Calculator is open in Standard mode.","9 x 8","1. Enter 9.
+2. Select multiplication.
+3. Enter 8.
+4. Select equals.","The display shows 72.","The result remains available.","Basic multiplication"
+"TC-WINCALC-007","WINCALC","AC-007","Multiply by zero","Verify any number multiplied by zero returns zero.","Functional","Boundary Value Analysis","High","Calculator is open in Standard mode.","125 x 0","1. Enter 125.
+2. Select multiplication.
+3. Enter 0.
+4. Select equals.","The display shows 0.","The calculator remains responsive.","Zero multiplication"
+"TC-WINCALC-008","WINCALC","AC-008","Divide an even number","Verify the calculator returns the correct quotient.","Functional","Equivalence Partitioning","High","Calculator is open in Standard mode.","24 / 6","1. Enter 24.
+2. Select division.
+3. Enter 6.
+4. Select equals.","The display shows 4.","The result remains visible.","Basic division"
+"TC-WINCALC-009","WINCALC","AC-009","Divide with a decimal result","Verify division displays a fractional quotient accurately.","Functional","Equivalence Partitioning","High","Calculator is open in Standard mode.","7 / 2","1. Enter 7.
+2. Select division.
+3. Enter 2.
+4. Select equals.","The display shows 3.5.","The decimal result remains available.","Fractional division"
+"TC-WINCALC-010","WINCALC","AC-010","Divide by zero","Verify division by zero is handled without crashing.","Negative","Boundary Value Analysis","High","Calculator is open in Standard mode.","10 / 0","1. Enter 10.
+2. Select division.
+3. Enter 0.
+4. Select equals.","The calculator shows its documented divide-by-zero error or error state and remains usable.","The error can be cleared and no application crash occurs.","Divide-by-zero validation"
+"TC-WINCALC-011","WINCALC","AC-011","Use a leading decimal point","Verify a decimal can be entered without a leading zero.","Functional","Equivalence Partitioning","Medium","Calculator is open in Standard mode.",".5 + .25","1. Enter .5.
+2. Select addition.
+3. Enter .25.
+4. Select equals.","The display shows 0.75 or the equivalent normalized decimal representation.","The result can be used in another calculation.","Decimal input"
+"TC-WINCALC-012","WINCALC","AC-012","Toggle the sign of an operand","Verify the sign toggle changes a positive operand to negative.","Functional","Equivalence Partitioning","Medium","Calculator is open in Standard mode.","5, sign toggle, + 2","1. Enter 5.
+2. Select the sign toggle.
+3. Select addition.
+4. Enter 2.
+5. Select equals.","The display shows -3.","The calculator remains ready for input.","Sign toggle"
+"TC-WINCALC-013","WINCALC","AC-013","Clear the current entry","Verify clear-entry removes the active operand without closing the calculator.","Functional","State Transition Testing","Medium","Calculator is open in Standard mode with a calculation in progress.","18 + 9, clear entry","1. Enter 18.
+2. Select addition.
+3. Enter 9.
+4. Select clear entry.","The current entry is cleared and the calculator remains in the active calculation state.","A replacement operand can be entered.","Clear-entry behavior"
+"TC-WINCALC-014","WINCALC","AC-014","Clear the complete calculation","Verify all calculation state is reset.","Functional","State Transition Testing","High","Calculator is open in Standard mode with a result displayed.","12 + 4 =, clear all","1. Calculate 12 + 4.
+2. Select clear all.","The display returns to the calculator's initial cleared state.","A new calculation starts without residual operands or operators.","Clear-all behavior"
+"TC-WINCALC-015","WINCALC","AC-015","Calculate a chained expression","Verify sequential operations produce the expected result.","Functional","Decision Table Testing","High","Calculator is open in Standard mode.","10 + 5 - 3","1. Enter 10.
+2. Select addition and enter 5.
+3. Select subtraction and enter 3.
+4. Select equals.","The display shows 12 according to the calculator's sequential-operation behavior.","The final result remains visible.","Chained operations"
+"TC-WINCALC-016","WINCALC","AC-016","Repeat the last operation","Verify repeated equals applies the last operation according to the calculator specification.","Functional","State Transition Testing","Medium","Calculator is open in Standard mode.","5 + 2 = =","1. Enter 5.
+2. Select addition.
+3. Enter 2.
+4. Select equals twice.","The calculator applies its documented repeated-operation behavior and remains responsive.","The displayed result can be cleared or reused.","Repeated equals"
+"TC-WINCALC-017","WINCALC","AC-017","Enter a large numeric value","Verify large supported values do not corrupt the display or calculation.","Boundary","Boundary Value Analysis","Medium","Calculator is open in Standard mode.","999999999999 + 1","1. Enter the largest supported value within the display range.
+2. Select addition.
+3. Enter 1.
+4. Select equals.","The calculator shows the correct result or its documented overflow representation without crashing.","The calculator remains usable after the calculation.","Numeric range handling"
+"TC-WINCALC-018","WINCALC","AC-018","Use keyboard input for a basic calculation","Verify supported keyboard operators produce the same result as button input.","Compatibility","Equivalence Partitioning","Medium","Calculator is open, focused, and in Standard mode.","8 * 7 entered from the keyboard","1. Type 8, *, 7, and Enter using the keyboard.
+2. Observe the result.","The display shows 56 and the result matches equivalent button input.","The calculator remains focused and responsive.","Keyboard calculation input"
+"TC-WINCALC-019","WINCALC","AC-019","Combine addition and multiplication sequentially","Verify a chained expression combining two operator types.","Combinational","Decision Table Testing","High","Calculator is open in Standard mode.","2 + 3 x 4","1. Enter 2.
+2. Select addition and enter 3.
+3. Select multiplication and enter 4.
+4. Select equals.","The display shows 20 according to sequential-operation behavior.","The final result remains available.","Mixed-operator chaining"
+"TC-WINCALC-020","WINCALC","AC-020","Combine subtraction and division","Verify a chained expression combining subtraction and division.","Combinational","Decision Table Testing","High","Calculator is open in Standard mode.","30 - 6 / 3","1. Enter 30.
+2. Select subtraction and enter 6.
+3. Select division and enter 3.
+4. Select equals.","The display shows 8 according to sequential-operation behavior.","The result can be used in a new calculation.","Mixed-operator chaining"
+"TC-WINCALC-021","WINCALC","AC-021","Combine positive and negative operands across operations","Verify sign changes are preserved through multiple operations.","Combinational","Cause-Effect Graphing","High","Calculator is open in Standard mode.","-5 + 12 - 4","1. Enter -5.
+2. Select addition and enter 12.
+3. Select subtraction and enter 4.
+4. Select equals.","The display shows 3.","The calculator remains responsive.","Signed mixed operations"
+"TC-WINCALC-022","WINCALC","AC-022","Combine decimal addition and multiplication","Verify decimal values remain accurate across chained operators.","Combinational","Equivalence Partitioning","High","Calculator is open in Standard mode.","1.5 + 2.5 x 2","1. Enter 1.5.
+2. Select addition and enter 2.5.
+3. Select multiplication and enter 2.
+4. Select equals.","The display shows 8 according to sequential-operation behavior.","The result remains available for reuse.","Decimal mixed operations"
+"TC-WINCALC-023","WINCALC","AC-023","Combine multiplication by zero with a following addition","Verify an intermediate zero result is carried into the next operation.","Combinational","State Transition Testing","Medium","Calculator is open in Standard mode.","9 x 0 + 6","1. Enter 9.
+2. Select multiplication and enter 0.
+3. Select addition and enter 6.
+4. Select equals.","The display shows 6.","The result remains visible.","Zero in chained operations"
+"TC-WINCALC-024","WINCALC","AC-024","Recover from divide-by-zero before continuing","Verify the calculator can clear a divide-by-zero error and perform a new operation.","Combinational","State Transition Testing","High","Calculator is open in Standard mode.","10 / 0, clear all, 4 + 5","1. Calculate 10 divided by 0.
+2. Select clear all.
+3. Calculate 4 + 5.","After the error is cleared, the new calculation displays 9.","No error state or stale operands remain.","Error recovery"
+"TC-WINCALC-025","WINCALC","AC-025","Correct an operand before a chained calculation","Verify clear-entry changes only the current operand before continuing.","Combinational","State Transition Testing","High","Calculator is open in Standard mode.","8 + 99, clear entry, 2 x 3","1. Enter 8 and select addition.
+2. Enter 99.
+3. Select clear entry and enter 2.
+4. Select multiplication and enter 3.
+5. Select equals.","The display shows 30, proving the replacement operand was used.","The final result remains available.","Clear-entry in chained calculation"
+"TC-WINCALC-026","WINCALC","AC-026","Reuse a result as the first operand of another operation","Verify a completed result can start a new chained calculation.","Combinational","State Transition Testing","Medium","Calculator is open in Standard mode.","6 + 4 = x 3","1. Calculate 6 + 4.
+2. Select multiplication.
+3. Enter 3.
+4. Select equals.","The display shows 30.","The final result remains visible.","Result reuse"
+"TC-WINCALC-027","WINCALC","AC-027","Combine decimal division and subtraction","Verify a fractional intermediate result can be used in a subsequent operation.","Combinational","Equivalence Partitioning","High","Calculator is open in Standard mode.","9 / 2 - 0.5","1. Enter 9.
+2. Select division and enter 2.
+3. Select subtraction and enter 0.5.
+4. Select equals.","The display shows 4 according to sequential-operation behavior.","The result remains available.","Fractional mixed operations"
+"TC-WINCALC-028","WINCALC","AC-028","Repeat a mixed operation after a completed calculation","Verify repeated equals remains consistent after a chained expression.","Combinational","State Transition Testing","Medium","Calculator is open in Standard mode.","3 x 4 = =","1. Enter 3.
+2. Select multiplication.
+3. Enter 4.
+4. Select equals twice.","The first result is 12 and the second equals applies the documented repeat behavior, such as 48.","The calculator remains responsive and can be cleared.","Repeated mixed operation"

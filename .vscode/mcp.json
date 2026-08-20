@@ -1,5 +1,9 @@
 {
   "servers": {
+    "atlassian-rovo-mcp": {
+      "url": "https://mcp.atlassian.com/v1/mcp/authv2"
+    },
+
     "qa-jira-confluence": {
       "type": "stdio",
       "command": "C:\\Program Files\\nodejs\\node.exe",
