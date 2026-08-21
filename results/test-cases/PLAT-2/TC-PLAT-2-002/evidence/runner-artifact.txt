@@ -1,3 +1,0 @@
-﻿Failure artifact: test-results/playwright-tests-PLAT-2-PL-67cea-played-for-invalid-username-chromium
-Trace: test-results/playwright-tests-PLAT-2-PL-67cea-played-for-invalid-username-chromium/trace.zip
-Screenshot: results\test-cases\PLAT-2\TC-PLAT-2-002\screenshots\failure.png

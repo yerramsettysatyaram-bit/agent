@@ -1,3 +1,0 @@
-﻿Failure artifact: test-results/playwright-tests-PLAT-2-PL-12abd-played-for-invalid-password-chromium
-Trace: test-results/playwright-tests-PLAT-2-PL-12abd-played-for-invalid-password-chromium/trace.zip
-Screenshot: results\test-cases\PLAT-2\TC-PLAT-2-003\screenshots\failure.png

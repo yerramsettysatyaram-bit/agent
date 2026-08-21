@@ -1,3 +1,0 @@
-﻿Failure artifact: test-results/playwright-tests-PLAT-2-PL-6d1fd-s-login-with-empty-username-chromium
-Trace: test-results/playwright-tests-PLAT-2-PL-6d1fd-s-login-with-empty-username-chromium/trace.zip
-Screenshot: results\test-cases\PLAT-2\TC-PLAT-2-005\screenshots\failure.png

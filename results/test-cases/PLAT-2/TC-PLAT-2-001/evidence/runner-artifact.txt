@@ -1,3 +1,0 @@
-﻿Failure artifact: test-results/playwright-tests-PLAT-2-PL-d2d8a--Products-page-is-displayed-chromium
-Trace: test-results/playwright-tests-PLAT-2-PL-d2d8a--Products-page-is-displayed-chromium/trace.zip
-Screenshot: results\test-cases\PLAT-2\TC-PLAT-2-001\screenshots\failure.png

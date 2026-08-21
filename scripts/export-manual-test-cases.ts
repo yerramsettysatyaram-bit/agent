@@ -25,12 +25,13 @@ function escCsv(value: unknown): string {
   return `"${String(value ?? "").replace(/"/g, '""')}"`;
 }
 
-function loadCases(input: string): TestCase[] {
-  const cases = JSON.parse(fs.readFileSync(input, "utf8"));
+function loadCases(input: string): { normalized: unknown; cases: TestCase[] } {
+  const normalized = JSON.parse(fs.readFileSync(input, "utf8"));
+  const cases = Array.isArray(normalized) ? normalized : normalized?.testCases;
   if (!Array.isArray(cases) || cases.length === 0) {
     throw new Error("No normalized test cases found.");
   }
-  return cases;
+  return { normalized, cases };
 }
 
 const headers = [
@@ -169,7 +170,7 @@ async function main() {
     throw new Error("Usage: npm run export:manual -- <normalized-test-cases.json>");
   }
 
-  const cases = loadCases(input);
+  const { normalized, cases } = loadCases(input);
   const jiraId = cases[0].jiraId.replace(/[^A-Za-z0-9_-]/g, "_");
 
   fs.mkdirSync(OUT, { recursive: true });
@@ -178,13 +179,15 @@ async function main() {
     path.join(OUT, `${jiraId}_Manual_Test_Cases.md`),
     path.join(OUT, `${jiraId}_Manual_Test_Cases.csv`),
     path.join(OUT, `${jiraId}_Manual_Test_Cases.xlsx`),
+    path.join(OUT, `${jiraId}_Manual_Test_Cases.json`),
     path.join(OUT, `${jiraId}_Manual_Test_Cases.qtest`)
   ];
 
   writeMd(cases, outputFiles[0]);
   writeCsv(cases, outputFiles[1]);
   await writeXlsx(cases, outputFiles[2]);
-  writeQtest(cases, outputFiles[3]);
+  fs.writeFileSync(outputFiles[3], JSON.stringify(normalized, null, 2) + "\n", "utf8");
+  writeQtest(cases, outputFiles[4]);
 
   for (const file of outputFiles) {
     if (!fs.existsSync(file) || fs.statSync(file).size === 0) {
